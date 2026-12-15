@@ -40,7 +40,7 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--npm-navy);
+      background-color: #eef6fb;
       color: #ffffff;
       overflow-x: hidden;
       margin: 0;
@@ -313,10 +313,10 @@
     .xmas-snowflake {
       position: fixed;
       top: -20px;
-      color: #e0f2fe;
+      color: #0284c7;
       pointer-events: none;
       z-index: 5;
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
       animation: snowFallAnim linear infinite;
     }
 
@@ -346,7 +346,7 @@
     }
   </style>
 </head>
-<body class="tv-canvas-bg min-h-screen flex flex-col justify-between select-none">
+<body class="tv-canvas-bg bg-theme-winter min-h-screen flex flex-col justify-between select-none">
 
   <!-- Confetti Container -->
   <div id="confetti-container"></div>
@@ -381,8 +381,8 @@
 
   <!-- FIXED TOP BRANDING BAR -->
   <div id="fixed-top-logo-bar" class="fixed top-0 left-0 right-0 z-40 pointer-events-none flex justify-center pt-3 px-4">
-    <img id="fixed-top-logo-img" src="" alt="No Problem Movers" class="hidden h-14 sm:h-16 md:h-20 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.65)]" />
-    <svg id="fixed-top-logo-svg" viewBox="0 0 540 130" class="h-14 sm:h-16 md:h-20 w-auto drop-shadow-[0_6px_16px_rgba(0,0,0,0.65)]">
+    <img id="fixed-top-logo-img" src="" alt="No Problem Movers" class="hidden h-14 sm:h-16 md:h-20 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]" />
+    <svg id="fixed-top-logo-svg" viewBox="0 0 540 130" class="h-14 sm:h-16 md:h-20 w-auto drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
       <path d="M95,22 L270,8 L445,22 L440,34 L100,34 Z" fill="#f59e0b" stroke="#00d2ff" stroke-width="2.5"/>
       <rect x="256" y="10" width="28" height="20" fill="#ef233c"/>
       <path d="M22,28 Q270,12 518,28 L504,90 Q270,74 36,90 Z" fill="#0052cc" stroke="#00d2ff" stroke-width="4" stroke-linejoin="round"/>
@@ -415,13 +415,13 @@
     <div class="flex flex-col items-center mx-auto">
       <div class="flex items-center gap-3">
         <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
-        <h1 id="jobs-title-text" class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-wider text-white drop-shadow-[0_4px_12px_rgba(0,210,255,0.35)]">
+        <h1 id="jobs-title-text" class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-wider text-slate-900 drop-shadow-[0_3px_12px_rgba(2,132,199,0.25)]">
           JOBS
         </h1>
       </div>
 
       <!-- Clean Day Filter Pill -->
-      <div class="mt-1.5 inline-flex bg-[#112244] border border-white/15 rounded-xl p-1 gap-1">
+      <div class="mt-1.5 inline-flex bg-[#112244] border border-white/15 rounded-xl p-1 gap-1 shadow-md">
         <button id="day-tab-today" onclick="setActiveDayFilter('today')" class="px-4 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-cyan-400 text-[#091326] transition">
           Today (<span id="count-today">0</span>)
         </button>
@@ -456,7 +456,7 @@
   ========================================================== -->
   <main id="view-dashboard" class="flex-1 flex flex-col justify-between px-5 sm:px-8 pt-2 pb-4 max-w-[1860px] w-full mx-auto">
 
-    <!-- Delayed Alert Banner (Only shows when a job is Delayed) -->
+    <!-- Delayed Alert Banner -->
     <div id="delayed-alert-banner" class="hidden mb-3 bg-red-600/95 border-2 border-red-300 rounded-2xl px-5 py-2.5 flex items-center justify-between shadow-xl">
       <div class="flex items-center gap-3">
         <span class="text-2xl">🚨</span>
@@ -476,7 +476,7 @@
         <!-- Page Indicator (if > 4 jobs) -->
         <div id="pagination-bar" class="hidden mt-4 flex items-center justify-center gap-3">
           <button onclick="prevJobPage()" class="hide-in-tv px-3 py-1 rounded-lg bg-[#112244] text-white hover:bg-slate-800 text-xs font-bold">◀ Prev</button>
-          <span id="page-indicator-text" class="text-xs sm:text-sm font-extrabold text-sky-900 bg-white/80 px-3 py-1 rounded-lg uppercase tracking-widest shadow-sm">Page 1 of 1</span>
+          <span id="page-indicator-text" class="text-xs sm:text-sm font-extrabold text-sky-900 bg-white/85 px-3 py-1 rounded-lg uppercase tracking-widest shadow-sm">Page 1 of 1</span>
           <button onclick="nextJobPage()" class="hide-in-tv px-3 py-1 rounded-lg bg-[#112244] text-white hover:bg-slate-800 text-xs font-bold">Next ▶</button>
         </div>
       </div>
@@ -513,7 +513,6 @@
 
             <!-- Bottom Pine Tier -->
             <path d="M180 185 L46 355 Q180 375 314 355 Z" fill="url(#treeTierBot)" stroke="#064e3b" stroke-width="4" stroke-linejoin="round"/>
-            <!-- Snow Frosting on Bottom Tier -->
             <path d="M84 310 Q112 325 136 312 Q162 328 184 314 Q212 328 238 312 Q262 325 280 312 L314 355 Q180 375 46 355 Z" fill="rgba(255,255,255,0.22)"/>
 
             <!-- Middle Pine Tier -->
@@ -544,17 +543,14 @@
             </g>
 
             <!-- Wrapped Moving Gift Boxes Under Tree -->
-            <!-- Gift 1 (Left Red/Gold) -->
             <rect x="64" y="366" width="54" height="42" rx="6" fill="#ef233c" stroke="#7f1d1d" stroke-width="2.5"/>
             <rect x="86" y="366" width="10" height="42" fill="#fbbf24"/>
             <rect x="64" y="382" width="54" height="9" fill="#fbbf24"/>
 
-            <!-- Gift 2 (Right Blue/White No Problem Box) -->
             <rect x="236" y="362" width="60" height="46" rx="6" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/>
             <rect x="261" y="362" width="10" height="46" fill="#ffffff"/>
             <rect x="236" y="380" width="60" height="9" fill="#ffffff"/>
 
-            <!-- Gift 3 (Front Gold/Green) -->
             <rect x="132" y="376" width="46" height="34" rx="5" fill="#10b981" stroke="#064e3b" stroke-width="2.5"/>
             <rect x="151" y="376" width="8" height="34" fill="#ef233c"/>
           </svg>
@@ -574,8 +570,8 @@
         <!-- Mascot Figure -->
         <div id="chilbert-figure" class="w-36 h-40 sm:w-44 sm:h-48 flex items-end justify-center relative select-none">
 
-          <!-- Default Mover Avatar: Brown hair, white skin, blue uniform & cap, carrying a moving box -->
-          <svg id="avatar-mover-svg" viewBox="0 0 240 265" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]">
+          <!-- Default Mover Avatar: Brown hair, white skin, blue uniform & cap/Santa hat, carrying a moving box -->
+          <svg id="avatar-mover-svg" viewBox="0 0 240 265" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
             <defs>
               <linearGradient id="blueUniformGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#38bdf8"/>
@@ -601,28 +597,26 @@
             </defs>
 
             <!-- Ground Shadow -->
-            <ellipse cx="120" cy="254" rx="54" ry="8" fill="rgba(0,0,0,0.35)"/>
+            <ellipse cx="120" cy="254" rx="54" ry="8" fill="rgba(0,0,0,0.28)"/>
 
-            <!-- Left Leg (Dark Uniform Pants + Work Boot) -->
+            <!-- Left Leg -->
             <g class="mover-leg-left">
               <rect x="88" y="186" width="26" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
               <path d="M78 234 Q78 224 94 224 L114 224 Q118 224 118 234 L118 246 Q118 250 112 250 L82 250 Q76 250 78 234 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
               <rect x="78" y="243" width="40" height="5" rx="2" fill="#38bdf8"/>
             </g>
 
-            <!-- Right Leg (Dark Uniform Pants + Work Boot) -->
+            <!-- Right Leg -->
             <g class="mover-leg-right">
               <rect x="126" y="186" width="26" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
               <path d="M122 234 Q122 224 138 224 L158 224 Q162 224 162 234 L162 246 Q162 250 156 250 L126 250 Q120 250 122 234 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
               <rect x="122" y="243" width="40" height="5" rx="2" fill="#38bdf8"/>
             </g>
 
-            <!-- Torso: Blue No Problem Movers Uniform Shirt -->
+            <!-- Torso: Blue Uniform Shirt -->
             <path d="M76 114 Q76 102 92 102 L148 102 Q164 102 164 114 L160 190 L80 190 Z" fill="url(#blueUniformGrad)" stroke="#0f172a" stroke-width="3.5"/>
-            <!-- Shirt Collar & Placket -->
             <path d="M102 102 L120 118 L138 102 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
             <line x1="120" y1="118" x2="120" y2="140" stroke="#0f172a" stroke-width="2.5"/>
-            <!-- Uniform Belt -->
             <rect x="80" y="182" width="80" height="10" rx="3" fill="#0f172a"/>
             <rect x="112" y="180" width="16" height="14" rx="3" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
 
@@ -633,30 +627,25 @@
             <!-- Neck -->
             <rect x="109" y="88" width="22" height="18" rx="6" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
 
-            <!-- Ears (White/Fair Skin) -->
+            <!-- Ears -->
             <circle cx="84" cy="66" r="8" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
             <circle cx="156" cy="66" r="8" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
 
-            <!-- Head (White/Fair Skin) -->
+            <!-- Head -->
             <rect x="86" y="34" width="68" height="60" rx="28" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3.5"/>
 
-            <!-- Brown Hair peeking under Cap -->
+            <!-- Brown Hair -->
             <path d="M84 62 Q82 44 96 40 L144 40 Q158 44 156 62 Q153 50 146 48 Q132 54 118 47 Q103 55 92 48 Q86 52 84 62 Z" fill="#5c3317" stroke="#3b1d0a" stroke-width="2.5"/>
-            <!-- Brown Sideburns -->
             <path d="M85 56 L91 56 L90 70 L85 67 Z" fill="#5c3317"/>
             <path d="M149 56 L155 56 L155 67 L150 70 Z" fill="#5c3317"/>
 
-            <!-- Eyes & Friendly Expression -->
+            <!-- Eyes & Smile -->
             <ellipse cx="106" cy="64" rx="4.2" ry="5" fill="#0f172a"/>
             <circle cx="107.5" cy="62" r="1.6" fill="#ffffff"/>
             <ellipse cx="134" cy="64" rx="4.2" ry="5" fill="#0f172a"/>
             <circle cx="135.5" cy="62" r="1.6" fill="#ffffff"/>
-
-            <!-- Eyebrows (Brown) -->
             <path d="M98 55 Q106 51 113 55" fill="none" stroke="#4a2511" stroke-width="3" stroke-linecap="round"/>
             <path d="M127 55 Q134 51 142 55" fill="none" stroke="#4a2511" stroke-width="3" stroke-linecap="round"/>
-
-            <!-- Nose & Warm Smile -->
             <path d="M120 65 L117 73 L123 73" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M107 79 Q120 89 133 79" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
             <path d="M110 80 Q120 87 130 80 Z" fill="#ffffff"/>
@@ -676,7 +665,7 @@
               <circle cx="173" cy="31" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
             </g>
 
-            <!-- Right Arm (Wave / Point / Gesture Arm) -->
+            <!-- Right Arm -->
             <g class="mover-wave-arm">
               <path d="M156 112 Q182 118 176 146" fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round"/>
               <circle cx="175" cy="148" r="9.5" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
@@ -689,7 +678,6 @@
             <g class="mover-box-group">
               <polygon points="78,134 120,124 162,134 120,144" fill="url(#boxTopGrad)" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
               <rect x="78" y="134" width="84" height="48" rx="5" fill="url(#boxFrontGrad)" stroke="#78350f" stroke-width="3"/>
-              <!-- Festive Red & Green Holiday Ribbon on Box -->
               <rect x="114" y="128" width="12" height="54" fill="#ef233c" class="xmas-only"/>
               <rect x="78" y="153" width="84" height="8" fill="#10b981" class="xmas-only"/>
               <rect x="114" y="128" width="12" height="54" fill="rgba(255,255,255,0.45)" class="xmas-regular-cap"/>
@@ -702,7 +690,7 @@
           </svg>
 
           <!-- Optional Chilbert Superhero Fallback -->
-          <svg id="chilbert-fallback-svg" viewBox="0 0 240 270" class="hidden w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]">
+          <svg id="chilbert-fallback-svg" viewBox="0 0 240 270" class="hidden w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
             <path d="M62 110 L35 205 L120 190 L205 205 L178 110 Z" fill="#ef233c" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
             <path d="M78 205 L74 248 L106 248 L110 205 Z" fill="#0077b6" stroke="#ffffff" stroke-width="3.5"/>
             <path d="M130 205 L134 248 L166 248 L162 205 Z" fill="#0077b6" stroke="#ffffff" stroke-width="3.5"/>
@@ -727,16 +715,16 @@
           </svg>
 
           <!-- Custom Uploaded Mascot Image -->
-          <img id="chilbert-custom-img" src="" alt="No Problem Movers Mascot" class="hidden w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]" />
+          <img id="chilbert-custom-img" src="" alt="No Problem Movers Mascot" class="hidden w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" />
         </div>
 
         <!-- Clean Speech Bubble -->
         <div onclick="nextChilbertQuote()" class="speech-tail relative mb-12 sm:mb-16 bg-white text-[#091326] border-4 border-cyan-400 rounded-2xl px-4 py-3 shadow-2xl max-w-[230px] sm:max-w-[280px] cursor-pointer">
           <div id="chilbert-greeting-header" class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#ef233c]">
-            ON THE MOVE! 📦
+            HAPPY HOLIDAYS! 🎄
           </div>
           <div id="chilbert-speech-text" class="text-sm sm:text-lg font-extrabold leading-snug text-[#091326] mt-0.5">
-            Ready to lift & roll, team!
+            Delivering holiday cheer on every move!
           </div>
         </div>
       </div>
@@ -850,7 +838,6 @@
       <!-- Right: Manage Existing Jobs + Custom Logo / Mascot Upload -->
       <div class="lg:col-span-7 flex flex-col gap-6">
         <div class="bg-[#112244] border border-white/15 rounded-3xl p-6 shadow-xl flex flex-col gap-4">
-          <!-- Company Logo Uploader -->
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
             <div>
               <h3 class="font-display text-lg font-bold text-white">🏢 Company Logo (Pinned Top)</h3>
@@ -865,7 +852,6 @@
             </div>
           </div>
 
-          <!-- Mascot Selector / Uploader -->
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="font-display text-lg font-bold text-white">📦 Mascot Avatar Display</h3>
@@ -882,7 +868,6 @@
           </div>
         </div>
 
-        <!-- Job List -->
         <div class="bg-[#112244] border border-white/15 rounded-3xl p-6 shadow-xl flex-1">
           <div class="flex items-center justify-between mb-4">
             <h3 class="font-display text-2xl font-bold text-white">📋 Scheduled Jobs</h3>
@@ -1117,7 +1102,6 @@
       document.getElementById('count-today').textContent = todayJobs.length;
       document.getElementById('count-tomorrow').textContent = tomorrowJobs.length;
 
-      // Delayed alert banner
       const delayedJobs = todayJobs.filter(j => j.status === 'Delayed');
       const delayBanner = document.getElementById('delayed-alert-banner');
       if (delayedJobs.length > 0) {
@@ -1167,7 +1151,6 @@
 
         return `
           <article style="animation-delay: ${delayMs}ms;" class="job-card-seq bg-[#112244] border-2 ${st.border} rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between gap-4 relative overflow-hidden">
-            <!-- Top Row: Job Number + Start Time + Status Pill -->
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <span class="w-10 h-10 rounded-xl bg-cyan-400 text-[#091326] font-display font-bold text-xl flex items-center justify-center shadow">
@@ -1184,7 +1167,6 @@
               </span>
             </div>
 
-            <!-- Customer & Job Type -->
             <div>
               <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-0.5">
                 ${escapeHtml(job.jobType)}
@@ -1194,7 +1176,6 @@
               </h2>
             </div>
 
-            <!-- Pickup & Destination -->
             <div class="bg-[#091326]/80 rounded-2xl p-3.5 space-y-1.5 border border-white/10 text-sm sm:text-base">
               <div class="flex items-start gap-2">
                 <span class="font-extrabold text-cyan-400 shrink-0">FROM:</span>
@@ -1206,7 +1187,6 @@
               </div>
             </div>
 
-            <!-- Crew & Truck Footer -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-sm sm:text-base font-bold">
               <div class="flex items-center gap-2 text-white">
                 <span>👷</span>
