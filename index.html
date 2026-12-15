@@ -2104,3 +2104,192 @@
   </script>
 </body>
 </html>
+<!-- ... existing code ... -->
+    @keyframes mascotGreetAnim {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) translateY(-10px) scale(1.04); }
+      40% { transform: rotate(6deg) translateY(-6px) scale(1.04); }
+      60% { transform: rotate(-6deg) translateY(-10px) scale(1.04); }
+      80% { transform: rotate(4deg) translateY(-4px) scale(1.02); }
+    }
+
+    @keyframes boxBounceAnim {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1.5deg); }
+    }
+
+    @keyframes armWaveAnim {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-28deg); }
+      50% { transform: rotate(10deg); }
+      75% { transform: rotate(-24deg); }
+    }
+
+    @keyframes armPointAnim {
+      0%, 100% { transform: rotate(-35deg) translateY(0px); }
+      50% { transform: rotate(-48deg) translateY(-6px); }
+    }
+
+    @keyframes armLiftBoxAnim {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes legStepLeftAnim {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(16deg); }
+      75% { transform: rotate(-16deg); }
+    }
+
+    @keyframes legStepRightAnim {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-16deg); }
+      75% { transform: rotate(16deg); }
+    }
+
+    .mover-box-group {
+      transform-origin: 120px 150px;
+      animation: boxBounceAnim 2.2s ease-in-out infinite;
+    }
+
+    .state-greet .mover-wave-arm {
+      transform-origin: 150px 124px;
+      animation: armWaveAnim 0.9s ease-in-out infinite;
+    }
+
+    .state-point .mover-wave-arm {
+      transform-origin: 150px 124px;
+      animation: armPointAnim 1.1s ease-in-out infinite;
+    }
+
+    .state-celebrate .mover-box-group {
+      animation: armLiftBoxAnim 0.55s ease-in-out infinite;
+    }
+
+    .state-walk .mover-leg-left {
+      transform-origin: 102px 190px;
+      animation: legStepLeftAnim 0.7s ease-in-out infinite;
+    }
+
+    .state-walk .mover-leg-right {
+      transform-origin: 138px 190px;
+      animation: legStepRightAnim 0.7s ease-in-out infinite;
+    }
+
+    @keyframes mascotPointAnim {
+<!-- ... existing code ... -->
+          <div id="chilbert-figure" class="w-40 h-44 sm:w-48 sm:h-52 flex items-end justify-center relative select-none">
+            <!-- Built-in Mover Avatar: Brown hair, white skin, blue uniform & cap, carrying a moving box -->
+            <svg id="avatar-mover-svg" viewBox="0 0 240 265" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]">
+              <defs>
+                <linearGradient id="blueUniformGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="55%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#0369a1"/>
+                </linearGradient>
+                <linearGradient id="capBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
+                <linearGradient id="skinToneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffedd5"/>
+                  <stop offset="100%" stop-color="#fed7aa"/>
+                </linearGradient>
+                <linearGradient id="boxFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+                <linearGradient id="boxTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fcd34d"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Ground Shadow -->
+              <ellipse cx="120" cy="254" rx="54" ry="8" fill="rgba(0,0,0,0.35)"/>
+
+              <!-- Left Leg (Dark Navy/Black Uniform Pants + Work Boot) -->
+              <g class="mover-leg-left">
+                <rect x="88" y="186" width="26" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                <path d="M78 234 Q78 224 94 224 L114 224 Q118 224 118 234 L118 246 Q118 250 112 250 L82 250 Q76 250 78 234 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                <rect x="78" y="243" width="40" height="5" rx="2" fill="#38bdf8"/>
+              </g>
+
+              <!-- Right Leg (Dark Navy/Black Uniform Pants + Work Boot) -->
+              <g class="mover-leg-right">
+                <rect x="126" y="186" width="26" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                <path d="M122 234 Q122 224 138 224 L158 224 Q162 224 162 234 L162 246 Q162 250 156 250 L126 250 Q120 250 122 234 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                <rect x="122" y="243" width="40" height="5" rx="2" fill="#38bdf8"/>
+              </g>
+
+              <!-- Torso: Blue No Problem Movers Uniform Shirt -->
+              <path d="M76 114 Q76 102 92 102 L148 102 Q164 102 164 114 L160 190 L80 190 Z" fill="url(#blueUniformGrad)" stroke="#0f172a" stroke-width="3.5"/>
+              <!-- Shirt Collar & Placket -->
+              <path d="M102 102 L120 118 L138 102 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+              <line x1="120" y1="118" x2="120" y2="140" stroke="#0f172a" stroke-width="2.5"/>
+              <!-- Uniform Belt -->
+              <rect x="80" y="182" width="80" height="10" rx="3" fill="#0f172a"/>
+              <rect x="112" y="180" width="16" height="14" rx="3" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+
+              <!-- NP Chest Badge -->
+              <rect x="131" y="116" width="24" height="15" rx="4" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="143" y="127" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="10">NP</text>
+
+              <!-- Neck -->
+              <rect x="109" y="88" width="22" height="18" rx="6" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+
+              <!-- Ears (White/Fair Skin) -->
+              <circle cx="84" cy="66" r="8" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+              <circle cx="156" cy="66" r="8" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+
+              <!-- Head (White/Fair Skin) -->
+              <rect x="86" y="34" width="68" height="60" rx="28" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3.5"/>
+
+              <!-- Brown Hair (Sideburns, Fringe & Back Hair peeking under Cap) -->
+              <path d="M84 62 Q82 44 96 40 L144 40 Q158 44 156 62 Q153 50 146 48 Q132 54 118 47 Q103 55 92 48 Q86 52 84 62 Z" fill="#5c3317" stroke="#3b1d0a" stroke-width="2.5"/>
+              <!-- Brown Sideburns -->
+              <path d="M85 56 L91 56 L90 70 L85 67 Z" fill="#5c3317"/>
+              <path d="M149 56 L155 56 L155 67 L150 70 Z" fill="#5c3317"/>
+
+              <!-- Eyes & Friendly Expression -->
+              <ellipse cx="106" cy="64" rx="4.2" ry="5" fill="#0f172a"/>
+              <circle cx="107.5" cy="62" r="1.6" fill="#ffffff"/>
+              <ellipse cx="134" cy="64" rx="4.2" ry="5" fill="#0f172a"/>
+              <circle cx="135.5" cy="62" r="1.6" fill="#ffffff"/>
+
+              <!-- Eyebrows (Brown) -->
+              <path d="M98 55 Q106 51 113 55" fill="none" stroke="#4a2511" stroke-width="3" stroke-linecap="round"/>
+              <path d="M127 55 Q134 51 142 55" fill="none" stroke="#4a2511" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Nose & Warm Smile -->
+              <path d="M120 65 L117 73 L123 73" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M107 79 Q120 89 133 79" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M110 80 Q120 87 130 80 Z" fill="#ffffff"/>
+
+              <!-- Blue Mover Cap -->
+              <path d="M84 44 Q86 16 120 16 Q154 16 156 44 Z" fill="url(#capBlueGrad)" stroke="#0f172a" stroke-width="3.5"/>
+              <!-- Cap Visor/Brim -->
+              <path d="M84 42 Q120 35 164 44 Q166 50 154 51 Q120 44 84 47 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
+              <!-- Cap Front NP Emblem -->
+              <rect x="109" y="22" width="22" height="13" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="120" y="32" text-anchor="middle" fill="#1e3a8a" font-family="Fredoka, sans-serif" font-weight="700" font-size="9.5">NP</text>
+
+              <!-- Right Arm (Wave / Point / Gesture Arm) -->
+              <g class="mover-wave-arm">
+                <path d="M156 112 Q182 118 176 146" fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round"/>
+                <path d="M156 112 Q182 118 176 146" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+                <circle cx="175" cy="148" r="9.5" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+              </g>
+
+              <!-- Left Sleeve -->
+              <path d="M84 112 Q60 124 72 148" fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round"/>
+
+              <!-- Cardboard Moving Box + Holding Hands (Animated Group) -->
+              <g class="mover-box-group">
+                <!-- Box Top Flap -->
+                <polygon points="78,134 120,124 162,134 120,144" fill="url(#boxTopGrad)" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
+                <!-- Box Front Face -->
+                <rect x="78" y="134" width="84" height="48" rx="5" fill="url(#boxFrontGrad)" stroke="#78350f" stroke-width="3"/>
+                <!-- Packing Tape Strip -->
+                <rect x="114" y="128" width="12" height="54" fill="rgba(255,255,255,0.45)"/>
+                <!-- Box Label: NO PROBLEM MOVERS -->
