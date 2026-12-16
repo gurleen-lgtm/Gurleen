@@ -131,23 +131,23 @@
 
     /* Mascot Runway Patrol Across Bottom Floor */
     @keyframes runwayPatrol {
-      0%   { left: 2%; }
-      45%  { left: calc(100% - 390px); }
-      50%  { left: calc(100% - 390px); }
-      95%  { left: 2%; }
-      100% { left: 2%; }
+      0%   { left: 1%; }
+      45%  { left: calc(100% - 360px); }
+      50%  { left: calc(100% - 360px); }
+      95%  { left: 1%; }
+      100% { left: 1%; }
     }
 
     @media (max-width: 640px) {
       @keyframes runwayPatrol {
-        0%   { left: 2%; }
-        50%  { left: calc(100% - 240px); }
-        100% { left: 2%; }
+        0%   { left: 1%; }
+        50%  { left: calc(100% - 220px); }
+        100% { left: 1%; }
       }
     }
 
     .mascot-patrol-active {
-      animation: runwayPatrol 24s ease-in-out infinite;
+      animation: runwayPatrol 22s ease-in-out infinite;
     }
 
     /* Mascot Body & Limb Keyframe Animations */
@@ -344,6 +344,28 @@
     body:not(.xmas-off) .xmas-regular-cap {
       display: none !important;
     }
+
+    /* Multi-Interface Layout Modes */
+    body.layout-dual-split #christmas-tree-column {
+      display: none !important;
+    }
+    body.layout-dual-split #schedules-column {
+      grid-column: span 12 / span 12 !important;
+    }
+
+    body.layout-full-grid #christmas-tree-column {
+      display: none !important;
+    }
+    body.layout-full-grid #schedules-column {
+      grid-column: span 12 / span 12 !important;
+    }
+
+    body.layout-compact-rows #christmas-tree-column {
+      display: none !important;
+    }
+    body.layout-compact-rows #schedules-column {
+      grid-column: span 12 / span 12 !important;
+    }
   </style>
 </head>
 <body class="tv-canvas-bg bg-theme-winter min-h-screen flex flex-col justify-between select-none">
@@ -379,85 +401,75 @@
     </svg>
   </div>
 
-  <!-- FIXED TOP BRANDING BAR -->
-  <div id="fixed-top-logo-bar" class="fixed top-0 left-0 right-0 z-40 pointer-events-none flex justify-center pt-3 px-4">
-    <img id="fixed-top-logo-img" src="" alt="No Problem Movers" class="hidden h-14 sm:h-16 md:h-20 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]" />
-    <svg id="fixed-top-logo-svg" viewBox="0 0 540 130" class="h-14 sm:h-16 md:h-20 w-auto drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
-      <path d="M95,22 L270,8 L445,22 L440,34 L100,34 Z" fill="#f59e0b" stroke="#00d2ff" stroke-width="2.5"/>
-      <rect x="256" y="10" width="28" height="20" fill="#ef233c"/>
-      <path d="M22,28 Q270,12 518,28 L504,90 Q270,74 36,90 Z" fill="#0052cc" stroke="#00d2ff" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M32,35 Q270,20 508,35 L496,82 Q270,67 44,82 Z" fill="none" stroke="#0a162e" stroke-width="3"/>
-      <text x="270" y="69" text-anchor="middle" fill="#ffffff" stroke="#00d2ff" stroke-width="1.2" font-family="Fredoka, sans-serif" font-weight="700" font-size="45" letter-spacing="2">NO PROBLEM</text>
-      <path d="M124,84 Q270,74 416,84 L406,116 Q270,126 134,116 Z" fill="#fde68a" stroke="#00d2ff" stroke-width="3"/>
-      <text x="270" y="109" text-anchor="middle" fill="#ef233c" font-family="Fredoka, sans-serif" font-weight="700" font-style="italic" font-size="27" letter-spacing="4">MOVERS</text>
-    </svg>
+  <!-- TOP CONTROL BAR (Compact Floating Controls in Edit Mode) -->
+  <div class="hide-in-tv w-full px-5 sm:px-8 pt-6 pb-1 flex flex-wrap items-center justify-end gap-2 z-40">
+    <button id="btn-layout-mode" onclick="cycleLayoutInterface()" class="px-3 py-1.5 rounded-xl font-extrabold text-xs bg-indigo-600/95 text-white border border-indigo-300/60 hover:bg-indigo-500 transition shadow">
+      📐 Layout: Split + Tree
+    </button>
+    <button id="btn-bg-theme" onclick="cycleBackgroundTheme()" class="px-3 py-1.5 rounded-xl font-extrabold text-xs bg-sky-600/90 text-white border border-sky-300/60 hover:bg-sky-500 transition shadow">
+      🎨 Theme: Frost Light
+    </button>
+    <button id="btn-xmas-toggle" onclick="toggleChristmasDecor()" class="px-3 py-1.5 rounded-xl font-extrabold text-xs bg-emerald-600/90 text-white border border-emerald-300/60 hover:bg-emerald-500 transition shadow">
+      🎄 Xmas: ON
+    </button>
+    <button id="btn-view-tv" onclick="switchView('dashboard')" class="hidden px-3.5 py-1.5 rounded-xl font-bold text-xs bg-cyan-400 text-[#091326] hover:bg-cyan-300 transition shadow">
+      📺 Back to TV
+    </button>
+    <button id="btn-view-admin" onclick="switchView('admin')" class="px-3.5 py-1.5 rounded-xl font-bold text-xs bg-[#112244] text-white border border-white/20 hover:bg-white/15 transition shadow">
+      ⚙️ Edit Jobs
+    </button>
+    <button onclick="enterTVMode()" class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-[#ef233c] text-white hover:bg-red-500 transition shadow flex items-center gap-1">
+      🖥️ Fullscreen TV
+    </button>
   </div>
 
-  <!-- TOP BAR: DATE BOX (Left) | JOBS HEADER (Center) | CONTROLS (Right) -->
-  <header class="w-full px-5 sm:px-8 pt-20 sm:pt-24 pb-2 flex flex-wrap items-center justify-between gap-4 z-30">
-
-    <!-- Top-Left Date & Time Box -->
-    <div class="bg-[#112244] border-2 border-cyan-400/60 rounded-2xl px-4 py-2.5 shadow-lg flex items-center gap-3.5">
-      <div class="bg-cyan-400 text-[#091326] font-display font-bold text-xs sm:text-sm uppercase px-2.5 py-1 rounded-lg">
-        DATE
-      </div>
-      <div>
-        <div id="live-date" class="text-base sm:text-xl font-extrabold text-white leading-tight">
-          Loading Date...
-        </div>
-        <div id="live-clock" class="text-xs sm:text-sm font-bold text-cyan-300 tracking-wide">
-          --:-- --
-        </div>
-      </div>
-    </div>
-
-    <!-- Top-Center JOBS Title + Day Switcher -->
-    <div class="flex flex-col items-center mx-auto">
-      <div class="flex items-center gap-3">
-        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
-        <h1 id="jobs-title-text" class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-wider text-slate-900 drop-shadow-[0_3px_12px_rgba(2,132,199,0.25)]">
-          JOBS
-        </h1>
+  <!-- FIXED TOP DUAL-LOGO BANNER (Pinned at Top, Stationary) -->
+  <header class="w-full px-5 sm:px-8 pt-2 pb-1 max-w-[1920px] mx-auto z-30">
+    <div id="pinned-top-logos" class="w-full bg-[#112244]/95 border-2 border-cyan-400/70 rounded-3xl px-5 py-3 shadow-xl flex flex-wrap items-center justify-between gap-4">
+      <!-- Left: No Problem Movers Logo -->
+      <div class="flex items-center justify-center flex-1 min-w-[240px]">
+        <img id="fixed-top-logo-img" src="" alt="No Problem Movers" class="hidden max-h-20 sm:max-h-24 w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]" />
+        <svg id="fixed-top-logo-svg" viewBox="0 0 540 130" class="w-full max-w-[330px] h-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]">
+          <path d="M95,22 L270,8 L445,22 L440,34 L100,34 Z" fill="#f59e0b" stroke="#00d2ff" stroke-width="2.5"/>
+          <rect x="256" y="10" width="28" height="20" fill="#ef233c"/>
+          <path d="M22,28 Q270,12 518,28 L504,90 Q270,74 36,90 Z" fill="#0052cc" stroke="#00d2ff" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M32,35 Q270,20 508,35 L496,82 Q270,67 44,82 Z" fill="none" stroke="#0a162e" stroke-width="3"/>
+          <text x="270" y="69" text-anchor="middle" fill="#ffffff" stroke="#00d2ff" stroke-width="1.2" font-family="Fredoka, sans-serif" font-weight="700" font-size="45" letter-spacing="2">NO PROBLEM</text>
+          <path d="M124,84 Q270,74 416,84 L406,116 Q270,126 134,116 Z" fill="#fde68a" stroke="#00d2ff" stroke-width="3"/>
+          <text x="270" y="109" text-anchor="middle" fill="#ef233c" font-family="Fredoka, sans-serif" font-weight="700" font-style="italic" font-size="27" letter-spacing="4">MOVERS</text>
+        </svg>
       </div>
 
-      <!-- Clean Day Filter Pill -->
-      <div class="mt-1.5 inline-flex bg-[#112244] border border-white/15 rounded-xl p-1 gap-1 shadow-md">
-        <button id="day-tab-today" onclick="setActiveDayFilter('today')" class="px-4 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-cyan-400 text-[#091326] transition">
-          Today (<span id="count-today">0</span>)
-        </button>
-        <button id="day-tab-tomorrow" onclick="setActiveDayFilter('tomorrow')" class="px-4 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-300 hover:text-white transition">
-          Tomorrow (<span id="count-tomorrow">0</span>)
-        </button>
+      <!-- Center Divider -->
+      <div class="hidden md:flex flex-col items-center justify-center px-3">
+        <div class="w-px h-16 bg-white/20"></div>
       </div>
-    </div>
 
-    <!-- Top-Right Mode Controls -->
-    <div class="flex flex-wrap items-center gap-2">
-      <button id="btn-bg-theme" onclick="cycleBackgroundTheme()" class="hide-in-tv px-3.5 py-2.5 rounded-xl font-extrabold text-sm bg-sky-600/90 text-white border border-sky-300/60 hover:bg-sky-500 transition shadow-lg">
-        🎨 Theme: Frost Light
-      </button>
-      <button id="btn-xmas-toggle" onclick="toggleChristmasDecor()" class="hide-in-tv px-3.5 py-2.5 rounded-xl font-extrabold text-sm bg-emerald-600/90 text-white border border-emerald-300/60 hover:bg-emerald-500 transition shadow-lg">
-        🎄 Xmas: ON
-      </button>
-      <button id="btn-view-tv" onclick="switchView('dashboard')" class="hide-in-tv hidden px-4 py-2.5 rounded-xl font-bold text-sm bg-cyan-400 text-[#091326] hover:bg-cyan-300 transition shadow-lg">
-        📺 Back to TV
-      </button>
-      <button id="btn-view-admin" onclick="switchView('admin')" class="hide-in-tv px-4 py-2.5 rounded-xl font-bold text-sm bg-[#112244] text-white border border-white/20 hover:bg-white/15 transition shadow-lg">
-        ⚙️ Edit Jobs
-      </button>
-      <button onclick="enterTVMode()" class="hide-in-tv px-4 py-2.5 rounded-xl font-extrabold text-sm bg-[#ef233c] text-white hover:bg-red-500 transition shadow-lg flex items-center gap-1.5">
-        🖥️ Fullscreen TV
-      </button>
+      <!-- Right: Contech Pros Logo -->
+      <div class="flex items-center justify-center flex-1 min-w-[240px]">
+        <img id="contech-logo-img" src="" alt="Contech Pros" class="hidden max-h-20 sm:max-h-24 w-auto object-contain rounded-xl drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]" />
+        <svg id="contech-logo-svg" viewBox="0 0 540 125" class="w-full max-w-[330px] h-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
+          <rect x="6" y="4" width="528" height="117" rx="14" fill="#09090b" stroke="#d9b37c" stroke-width="3"/>
+          <rect x="22" y="18" width="295" height="62" rx="4" fill="#dcb67a"/>
+          <text x="169" y="65" text-anchor="middle" fill="#09090b" font-family="Inter, sans-serif" font-weight="900" font-size="46" letter-spacing="2">CONTECH</text>
+          <rect x="321" y="18" width="197" height="62" rx="4" fill="#09090b" stroke="#dcb67a" stroke-width="3"/>
+          <text x="419" y="65" text-anchor="middle" fill="#dcb67a" font-family="Inter, sans-serif" font-weight="900" font-size="46" letter-spacing="2">PROS</text>
+          <text x="270" y="106" text-anchor="middle" fill="#dcb67a" font-family="Inter, sans-serif" font-weight="700" font-size="21" letter-spacing="4.5">YOUR CONTENTS SPECIALIST</text>
+        </svg>
+      </div>
     </div>
   </header>
 
   <!-- =========================================================
-       VIEW 1: SPLIT TV JOBS BOARD (LEFT) + CHRISTMAS TREE (RIGHT)
+       VIEW 1: TV BOARD
+       Top: Both Logos Pinned Stationary
+       Left: Date + JOBS + 2x2 Grid + Character
+       Right: Stationary Christmas Tree in One Fixed Spot
   ========================================================== -->
-  <main id="view-dashboard" class="flex-1 flex flex-col justify-between px-5 sm:px-8 pt-2 pb-4 max-w-[1860px] w-full mx-auto">
+  <main id="view-dashboard" class="flex-1 flex flex-col justify-between px-5 sm:px-8 pt-2 pb-4 max-w-[1920px] w-full mx-auto">
 
     <!-- Delayed Alert Banner -->
-    <div id="delayed-alert-banner" class="hidden mb-3 bg-red-600/95 border-2 border-red-300 rounded-2xl px-5 py-2.5 flex items-center justify-between shadow-xl">
+    <div id="delayed-alert-banner" class="hidden mb-3 bg-red-600/95 border-2 border-red-300 rounded-2xl px-5 py-2 flex items-center justify-between shadow-xl z-30">
       <div class="flex items-center gap-3">
         <span class="text-2xl">🚨</span>
         <span id="delayed-alert-text" class="text-base sm:text-lg font-extrabold text-white">Delay Notice</span>
@@ -465,26 +477,270 @@
       <span class="text-xs font-extrabold uppercase tracking-wider bg-white text-red-700 px-3 py-1 rounded-lg">Attention</span>
     </div>
 
-    <!-- Split Workspace: Left = Schedules | Right = Illuminated Christmas Tree -->
-    <section class="my-auto py-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <!-- LEFT SIDE: Job Schedules -->
-      <div id="schedules-column" class="lg:col-span-8">
-        <div id="jobs-grid-2x2" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          <!-- Rendered 1-by-1 by JS -->
+    <!-- Main Full-Height Two-Column Split -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- LEFT 8 COLUMNS: Date + JOBS Header + 2x2 Cards + Mover Character -->
+      <div id="schedules-column" class="lg:col-span-8 flex flex-col justify-between">
+
+        <!-- Left Top Header Row: Date Box & JOBS Title -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+          <!-- Top-Left Date & Time Box -->
+          <div class="bg-[#112244] border-2 border-cyan-400/60 rounded-2xl px-4 py-2.5 shadow-lg flex items-center gap-3">
+            <div class="bg-cyan-400 text-[#091326] font-display font-bold text-xs sm:text-sm uppercase px-2.5 py-1 rounded-lg">
+              DATE
+            </div>
+            <div>
+              <div id="live-date" class="text-base sm:text-xl font-extrabold text-white leading-tight">
+                Loading Date...
+              </div>
+              <div id="live-clock" class="text-xs sm:text-sm font-bold text-cyan-300 tracking-wide">
+                --:-- --
+              </div>
+            </div>
+          </div>
+
+          <!-- Center JOBS Title + Filters -->
+          <div class="flex flex-col items-center mx-auto">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+              <h1 id="jobs-title-text" class="font-display text-4xl sm:text-5xl font-bold tracking-wider text-slate-900 underline decoration-cyan-400 decoration-4 underline-offset-8">
+                JOBS
+              </h1>
+            </div>
+
+            <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+              <!-- Company Filter Pills -->
+              <div class="inline-flex bg-[#112244] border border-white/15 rounded-xl p-1 gap-1 shadow-md">
+                <button id="comp-tab-all" onclick="setActiveCompanyFilter('all')" class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-white text-[#091326] transition">
+                  All (<span id="count-comp-all">0</span>)
+                </button>
+                <button id="comp-tab-npm" onclick="setActiveCompanyFilter('npm')" class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider text-sky-300 hover:text-white transition">
+                  🚚 NPM (<span id="count-comp-npm">0</span>)
+                </button>
+                <button id="comp-tab-contech" onclick="setActiveCompanyFilter('contech')" class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider text-amber-300 hover:text-white transition">
+                  🛠️ Contech (<span id="count-comp-contech">0</span>)
+                </button>
+              </div>
+
+              <!-- Day Filter Pills -->
+              <div class="inline-flex bg-[#112244] border border-white/15 rounded-xl p-1 gap-1 shadow-md">
+                <button id="day-tab-today" onclick="setActiveDayFilter('today')" class="px-3.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-cyan-400 text-[#091326] transition">
+                  Today (<span id="count-today">0</span>)
+                </button>
+                <button id="day-tab-tomorrow" onclick="setActiveDayFilter('tomorrow')" class="px-3.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider text-slate-300 hover:text-white transition">
+                  Tomorrow (<span id="count-tomorrow">0</span>)
+                </button>
+              </div>
+
+              <button id="btn-auto-rotate" onclick="toggleAutoRotate()" class="hide-in-tv px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-amber-500/90 hover:bg-amber-400 text-[#091326] shadow-md transition" title="Auto-cycle between NPM & Contech Pros on TV">
+                🔄 Auto-Cycle: OFF
+              </button>
+
+              <button onclick="openQuickAddJob()" class="hide-in-tv px-3.5 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-500 hover:bg-emerald-400 text-white shadow-md transition">
+                ➕ Add Job
+              </button>
+            </div>
+          </div>
+
+          <div class="hidden xl:block w-8"></div>
         </div>
 
-        <!-- Page Indicator (if > 4 jobs) -->
-        <div id="pagination-bar" class="hidden mt-4 flex items-center justify-center gap-3">
-          <button onclick="prevJobPage()" class="hide-in-tv px-3 py-1 rounded-lg bg-[#112244] text-white hover:bg-slate-800 text-xs font-bold">◀ Prev</button>
-          <span id="page-indicator-text" class="text-xs sm:text-sm font-extrabold text-sky-900 bg-white/85 px-3 py-1 rounded-lg uppercase tracking-widest shadow-sm">Page 1 of 1</span>
-          <button onclick="nextJobPage()" class="hide-in-tv px-3 py-1 rounded-lg bg-[#112244] text-white hover:bg-slate-800 text-xs font-bold">Next ▶</button>
+        <!-- 2x2 Jobs Grid -->
+        <div class="my-auto">
+          <div id="jobs-grid-2x2" class="grid grid-cols-1 md:grid-cols-2 md:grid-rows-2 md:grid-flow-col gap-4 sm:gap-5"></div>
+
+          <!-- Dual-Company Side-by-Side Split View (NPM Left | Contech Pros Right) -->
+          <div id="dual-company-split-board" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-[#091326]/65 border-2 border-sky-400/50 rounded-3xl p-4 shadow-xl">
+              <div class="flex items-center justify-between mb-3 pb-2 border-b border-sky-400/30">
+                <span class="font-display text-xl sm:text-2xl font-bold text-sky-300">🚚 NO PROBLEM MOVERS</span>
+                <span id="split-npm-count" class="px-2.5 py-0.5 rounded-lg bg-sky-400 text-[#091326] text-xs font-black">0 JOBS</span>
+              </div>
+              <div id="split-npm-list" class="space-y-3"></div>
+            </div>
+            <div class="bg-[#091326]/65 border-2 border-amber-400/50 rounded-3xl p-4 shadow-xl">
+              <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-400/30">
+                <span class="font-display text-xl sm:text-2xl font-bold text-amber-300">🛠️ CONTECH PROS</span>
+                <span id="split-contech-count" class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-[#091326] text-xs font-black">0 JOBS</span>
+              </div>
+              <div id="split-contech-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Pagination Controls (If > 4 jobs) -->
+          <div id="pagination-bar" class="hidden mt-3 flex items-center justify-center gap-4">
+            <button onclick="prevJobPage()" class="px-4 py-1.5 rounded-xl bg-[#112244] border border-cyan-400/50 text-white font-bold text-sm hover:bg-cyan-400 hover:text-[#091326] transition">
+              ◀ Prev
+            </button>
+            <span id="page-indicator-text" class="text-sm font-extrabold text-cyan-700 bg-white/80 px-3 py-1 rounded-lg">
+              Page 1 of 1
+            </span>
+            <button onclick="nextJobPage()" class="px-4 py-1.5 rounded-xl bg-[#112244] border border-cyan-400/50 text-white font-bold text-sm hover:bg-cyan-400 hover:text-[#091326] transition">
+              Next ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Character Runway (Directly under Cards 2 & 4 as drawn in sketch) -->
+        <div class="relative w-full h-40 sm:h-44 mt-3 flex items-end overflow-visible">
+          <!-- Festive Candy-Cane Runway Floor Line -->
+          <div class="xmas-only absolute bottom-1.5 left-0 right-2 h-2 rounded-full shadow-[0_0_16px_rgba(239,68,68,0.55)]" style="background: repeating-linear-gradient(45deg, #ef233c 0px, #ef233c 16px, #ffffff 16px, #ffffff 32px, #10b981 32px, #10b981 48px);"></div>
+          <div class="xmas-regular-cap absolute bottom-1.5 left-0 right-2 h-1.5 rounded-full bg-gradient-to-r from-cyan-400/70 via-white/30 to-red-500/70 shadow-[0_0_14px_rgba(0,210,255,0.4)]"></div>
+
+          <!-- Moving Mover Mascot + Speech Bubble -->
+          <div id="mascot-stage" class="state-walk mascot-patrol-active absolute bottom-2.5 left-1 flex items-end gap-3 z-20">
+            <!-- Mascot Figure -->
+            <div id="chilbert-figure" class="w-32 h-36 sm:w-40 sm:h-44 flex items-end justify-center relative select-none">
+
+              <!-- Default Mover Avatar -->
+              <svg id="avatar-mover-svg" viewBox="0 0 240 265" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
+                <defs>
+                  <linearGradient id="blueUniformGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="55%" stop-color="#0284c7"/>
+                    <stop offset="100%" stop-color="#0369a1"/>
+                  </linearGradient>
+                  <linearGradient id="capBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0284c7"/>
+                    <stop offset="100%" stop-color="#1e3a8a"/>
+                  </linearGradient>
+                  <linearGradient id="skinToneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffedd5"/>
+                    <stop offset="100%" stop-color="#fed7aa"/>
+                  </linearGradient>
+                  <linearGradient id="boxFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#d97706"/>
+                  </linearGradient>
+                  <linearGradient id="boxTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fcd34d"/>
+                    <stop offset="100%" stop-color="#f59e0b"/>
+                  </linearGradient>
+                </defs>
+
+                <ellipse cx="120" cy="254" rx="54" ry="8" fill="rgba(0,0,0,0.28)"/>
+
+                <g class="mover-leg-left">
+                  <rect x="88" y="186" width="26" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                  <path d="M78 234 Q78 224 94 224 L114 224 Q118 224 118 234 L118 246 Q118 250 112 250 L82 250 Q76 250 78 234 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                  <rect x="78" y="243" width="40" height="5" rx="2" fill="#38bdf8"/>
+                </g>
+
+                <g class="mover-leg-right">
+                  <rect x="126" y="186" width="26" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                  <path d="M122 234 Q122 224 138 224 L158 224 Q162 224 162 234 L162 246 Q162 250 156 250 L126 250 Q120 250 122 234 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                  <rect x="122" y="243" width="40" height="5" rx="2" fill="#38bdf8"/>
+                </g>
+
+                <path d="M76 114 Q76 102 92 102 L148 102 Q164 102 164 114 L160 190 L80 190 Z" fill="url(#blueUniformGrad)" stroke="#0f172a" stroke-width="3.5"/>
+                <path d="M102 102 L120 118 L138 102 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+                <line x1="120" y1="118" x2="120" y2="140" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="80" y="182" width="80" height="10" rx="3" fill="#0f172a"/>
+                <rect x="112" y="180" width="16" height="14" rx="3" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+
+                <rect x="131" y="116" width="24" height="15" rx="4" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="143" y="127" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="10">NP</text>
+
+                <rect x="109" y="88" width="22" height="18" rx="6" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="84" cy="66" r="8" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="156" cy="66" r="8" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+                <rect x="86" y="34" width="68" height="60" rx="28" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3.5"/>
+
+                <path d="M84 62 Q82 44 96 40 L144 40 Q158 44 156 62 Q153 50 146 48 Q132 54 118 47 Q103 55 92 48 Q86 52 84 62 Z" fill="#5c3317" stroke="#3b1d0a" stroke-width="2.5"/>
+                <path d="M85 56 L91 56 L90 70 L85 67 Z" fill="#5c3317"/>
+                <path d="M149 56 L155 56 L155 67 L150 70 Z" fill="#5c3317"/>
+
+                <ellipse cx="106" cy="64" rx="4.2" ry="5" fill="#0f172a"/>
+                <circle cx="107.5" cy="62" r="1.6" fill="#ffffff"/>
+                <ellipse cx="134" cy="64" rx="4.2" ry="5" fill="#0f172a"/>
+                <circle cx="135.5" cy="62" r="1.6" fill="#ffffff"/>
+                <path d="M98 55 Q106 51 113 55" fill="none" stroke="#4a2511" stroke-width="3" stroke-linecap="round"/>
+                <path d="M127 55 Q134 51 142 55" fill="none" stroke="#4a2511" stroke-width="3" stroke-linecap="round"/>
+                <path d="M120 65 L117 73 L123 73" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M107 79 Q120 89 133 79" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                <path d="M110 80 Q120 87 130 80 Z" fill="#ffffff"/>
+
+                <g class="xmas-regular-cap">
+                  <path d="M84 44 Q86 16 120 16 Q154 16 156 44 Z" fill="url(#capBlueGrad)" stroke="#0f172a" stroke-width="3.5"/>
+                  <path d="M84 42 Q120 35 164 44 Q166 50 154 51 Q120 44 84 47 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
+                  <rect x="109" y="22" width="22" height="13" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                  <text x="120" y="32" text-anchor="middle" fill="#1e3a8a" font-family="Fredoka, sans-serif" font-weight="700" font-size="9.5">NP</text>
+                </g>
+
+                <g class="xmas-only">
+                  <path d="M84 40 Q94 6 138 10 Q162 12 172 30 Q152 24 146 36 Z" fill="#ef233c" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                  <rect x="80" y="34" width="80" height="13" rx="6.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+                  <circle cx="173" cy="31" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+                </g>
+
+                <g class="mover-wave-arm">
+                  <path d="M156 112 Q182 118 176 146" fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round"/>
+                  <circle cx="175" cy="148" r="9.5" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+                </g>
+
+                <path d="M84 112 Q60 124 72 148" fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round"/>
+
+                <g class="mover-box-group">
+                  <polygon points="78,134 120,124 162,134 120,144" fill="url(#boxTopGrad)" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
+                  <rect x="78" y="134" width="84" height="48" rx="5" fill="url(#boxFrontGrad)" stroke="#78350f" stroke-width="3"/>
+                  <rect x="114" y="128" width="12" height="54" fill="#ef233c" class="xmas-only"/>
+                  <rect x="78" y="153" width="84" height="8" fill="#10b981" class="xmas-only"/>
+                  <rect x="114" y="128" width="12" height="54" fill="rgba(255,255,255,0.45)" class="xmas-regular-cap"/>
+                  <rect x="86" y="150" width="68" height="22" rx="4" fill="#1e3a8a"/>
+                  <text x="120" y="160" text-anchor="middle" fill="#38bdf8" font-family="Fredoka, sans-serif" font-weight="700" font-size="7.5">NO PROBLEM</text>
+                  <text x="120" y="169" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="7.5">MOVERS</text>
+                  <circle cx="76" cy="156" r="9.5" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+                  <circle cx="164" cy="156" r="9.5" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
+                </g>
+              </svg>
+
+              <!-- Optional Chilbert Superhero Fallback -->
+              <svg id="chilbert-fallback-svg" viewBox="0 0 240 270" class="hidden w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
+                <path d="M62 110 L35 205 L120 190 L205 205 L178 110 Z" fill="#ef233c" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M78 205 L74 248 L106 248 L110 205 Z" fill="#0077b6" stroke="#ffffff" stroke-width="3.5"/>
+                <path d="M130 205 L134 248 L166 248 L162 205 Z" fill="#0077b6" stroke="#ffffff" stroke-width="3.5"/>
+                <rect x="74" y="96" width="92" height="108" rx="34" fill="#bde0fe" stroke="#ffffff" stroke-width="4"/>
+                <path d="M76 174 L164 174 L156 204 L120 212 L84 204 Z" fill="#ef233c" stroke="#ffffff" stroke-width="3"/>
+                <rect x="76" y="168" width="88" height="12" rx="4" fill="#ffb703" stroke="#1d3557" stroke-width="2.5"/>
+                <polygon points="120,108 148,118 142,146 120,158 98,146 92,118" fill="#1d3557" stroke="#ffb703" stroke-width="3.5"/>
+                <text x="120" y="140" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">NP</text>
+                <circle cx="88" cy="36" r="12" fill="#bde0fe" stroke="#ffffff" stroke-width="3.5"/>
+                <circle cx="152" cy="36" r="12" fill="#bde0fe" stroke="#ffffff" stroke-width="3.5"/>
+                <rect x="82" y="34" width="76" height="68" rx="32" fill="#bde0fe" stroke="#ffffff" stroke-width="4"/>
+                <ellipse cx="120" cy="76" rx="22" ry="16" fill="#ffffff"/>
+                <ellipse cx="120" cy="68" rx="9" ry="6" fill="#1d3557"/>
+                <circle cx="104" cy="56" r="5" fill="#1d3557"/>
+                <circle cx="136" cy="56" r="5" fill="#1d3557"/>
+                <path d="M108 82 Q120 92 132 82" fill="none" stroke="#1d3557" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M74 114 Q45 106 42 74" fill="none" stroke="#bde0fe" stroke-width="22" stroke-linecap="round"/>
+                <circle cx="42" cy="70" r="13" fill="#ef233c" stroke="#ffffff" stroke-width="3"/>
+                <path d="M40 62 L40 48 Q46 46 47 54 L47 62 Z" fill="#ef233c" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M166 114 Q194 128 184 156" fill="none" stroke="#bde0fe" stroke-width="22" stroke-linecap="round"/>
+                <circle cx="182" cy="158" r="13" fill="#ef233c" stroke="#ffffff" stroke-width="3"/>
+              </svg>
+
+              <!-- Custom Uploaded Mascot Image -->
+              <img id="chilbert-custom-img" src="" alt="No Problem Movers Mascot" class="hidden w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" />
+            </div>
+
+            <!-- Speech Bubble -->
+            <div onclick="nextChilbertQuote()" title="Click for next tip" class="speech-tail cursor-pointer relative bg-white text-[#091326] border-2 border-cyan-400 rounded-2xl px-4 py-2.5 shadow-xl max-w-[220px] sm:max-w-[260px] mb-6">
+              <div id="chilbert-greeting-header" class="font-display text-xs sm:text-sm font-bold text-[#ef233c] uppercase tracking-wide">
+                HAPPY HOLIDAYS! 🎄
+              </div>
+              <div id="chilbert-speech-text" class="text-xs sm:text-sm font-extrabold text-[#091326] leading-snug">
+                NPM & Contech Pros delivering holiday cheer!
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- RIGHT SIDE: Festive Christmas Tree & Holiday Presents -->
-      <div id="christmas-tree-column" class="xmas-only lg:col-span-4 flex flex-col items-center justify-center relative select-none">
-        <div class="relative w-full max-w-[360px] flex flex-col items-center">
-          <svg viewBox="0 0 360 440" class="w-full h-auto drop-shadow-[0_18px_28px_rgba(15,23,42,0.22)]">
+      <!-- RIGHT 4 COLUMNS: Stationary Christmas Tree Fixed in One Place -->
+      <div id="christmas-tree-column" class="lg:col-span-4 flex items-end justify-center py-2 relative select-none">
+        <div class="xmas-only w-full h-full flex items-end justify-center">
+          <svg viewBox="0 0 360 440" class="w-full max-w-[400px] max-h-[66vh] h-auto drop-shadow-[0_18px_28px_rgba(15,23,42,0.22)]">
             <defs>
               <linearGradient id="treeTierTop" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#34d399"/>
@@ -506,7 +762,7 @@
             </defs>
 
             <!-- Soft Snow Mound Base -->
-            <ellipse cx="180" cy="412" rx="145" ry="20" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+            <ellipse cx="180" cy="412" rx="152" ry="22" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
 
             <!-- Tree Trunk -->
             <rect x="156" y="344" width="48" height="62" rx="6" fill="url(#trunkGrad)" stroke="#451a03" stroke-width="3"/>
@@ -556,191 +812,7 @@
           </svg>
         </div>
       </div>
-    </section>
-
-    <!-- Bottom Mascot Runway -->
-    <section class="relative w-full h-44 sm:h-52 mt-2 flex items-end overflow-visible">
-      <!-- Festive Candy-Cane Runway Floor Line -->
-      <div class="xmas-only absolute bottom-2 left-4 right-4 h-2 rounded-full shadow-[0_0_16px_rgba(239,68,68,0.55)]" style="background: repeating-linear-gradient(45deg, #ef233c 0px, #ef233c 16px, #ffffff 16px, #ffffff 32px, #10b981 32px, #10b981 48px);"></div>
-      <!-- Standard Runway Floor Line -->
-      <div class="xmas-regular-cap absolute bottom-2 left-4 right-4 h-1.5 rounded-full bg-gradient-to-r from-cyan-400/70 via-white/30 to-red-500/70 shadow-[0_0_14px_rgba(0,210,255,0.4)]"></div>
-
-      <!-- Moving Mover Mascot + Speech Bubble -->
-      <div id="mascot-stage" class="state-walk mascot-patrol-active absolute bottom-3 left-4 flex items-end gap-3 sm:gap-4 z-20">
-        <!-- Mascot Figure -->
-        <div id="chilbert-figure" class="w-36 h-40 sm:w-44 sm:h-48 flex items-end justify-center relative select-none">
-
-          <!-- Default Mover Avatar: Brown hair, white skin, blue uniform & cap/Santa hat, carrying a moving box -->
-          <svg id="avatar-mover-svg" viewBox="0 0 240 265" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
-            <defs>
-              <linearGradient id="blueUniformGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="55%" stop-color="#0284c7"/>
-                <stop offset="100%" stop-color="#0369a1"/>
-              </linearGradient>
-              <linearGradient id="capBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#0284c7"/>
-                <stop offset="100%" stop-color="#1e3a8a"/>
-              </linearGradient>
-              <linearGradient id="skinToneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffedd5"/>
-                <stop offset="100%" stop-color="#fed7aa"/>
-              </linearGradient>
-              <linearGradient id="boxFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#d97706"/>
-              </linearGradient>
-              <linearGradient id="boxTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fcd34d"/>
-                <stop offset="100%" stop-color="#f59e0b"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Ground Shadow -->
-            <ellipse cx="120" cy="254" rx="54" ry="8" fill="rgba(0,0,0,0.28)"/>
-
-            <!-- Left Leg -->
-            <g class="mover-leg-left">
-              <rect x="88" y="186" width="26" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
-              <path d="M78 234 Q78 224 94 224 L114 224 Q118 224 118 234 L118 246 Q118 250 112 250 L82 250 Q76 250 78 234 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-              <rect x="78" y="243" width="40" height="5" rx="2" fill="#38bdf8"/>
-            </g>
-
-            <!-- Right Leg -->
-            <g class="mover-leg-right">
-              <rect x="126" y="186" width="26" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
-              <path d="M122 234 Q122 224 138 224 L158 224 Q162 224 162 234 L162 246 Q162 250 156 250 L126 250 Q120 250 122 234 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-              <rect x="122" y="243" width="40" height="5" rx="2" fill="#38bdf8"/>
-            </g>
-
-            <!-- Torso: Blue Uniform Shirt -->
-            <path d="M76 114 Q76 102 92 102 L148 102 Q164 102 164 114 L160 190 L80 190 Z" fill="url(#blueUniformGrad)" stroke="#0f172a" stroke-width="3.5"/>
-            <path d="M102 102 L120 118 L138 102 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
-            <line x1="120" y1="118" x2="120" y2="140" stroke="#0f172a" stroke-width="2.5"/>
-            <rect x="80" y="182" width="80" height="10" rx="3" fill="#0f172a"/>
-            <rect x="112" y="180" width="16" height="14" rx="3" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
-
-            <!-- NP Chest Badge -->
-            <rect x="131" y="116" width="24" height="15" rx="4" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.5"/>
-            <text x="143" y="127" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="10">NP</text>
-
-            <!-- Neck -->
-            <rect x="109" y="88" width="22" height="18" rx="6" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
-
-            <!-- Ears -->
-            <circle cx="84" cy="66" r="8" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
-            <circle cx="156" cy="66" r="8" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
-
-            <!-- Head -->
-            <rect x="86" y="34" width="68" height="60" rx="28" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3.5"/>
-
-            <!-- Brown Hair -->
-            <path d="M84 62 Q82 44 96 40 L144 40 Q158 44 156 62 Q153 50 146 48 Q132 54 118 47 Q103 55 92 48 Q86 52 84 62 Z" fill="#5c3317" stroke="#3b1d0a" stroke-width="2.5"/>
-            <path d="M85 56 L91 56 L90 70 L85 67 Z" fill="#5c3317"/>
-            <path d="M149 56 L155 56 L155 67 L150 70 Z" fill="#5c3317"/>
-
-            <!-- Eyes & Smile -->
-            <ellipse cx="106" cy="64" rx="4.2" ry="5" fill="#0f172a"/>
-            <circle cx="107.5" cy="62" r="1.6" fill="#ffffff"/>
-            <ellipse cx="134" cy="64" rx="4.2" ry="5" fill="#0f172a"/>
-            <circle cx="135.5" cy="62" r="1.6" fill="#ffffff"/>
-            <path d="M98 55 Q106 51 113 55" fill="none" stroke="#4a2511" stroke-width="3" stroke-linecap="round"/>
-            <path d="M127 55 Q134 51 142 55" fill="none" stroke="#4a2511" stroke-width="3" stroke-linecap="round"/>
-            <path d="M120 65 L117 73 L123 73" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M107 79 Q120 89 133 79" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
-            <path d="M110 80 Q120 87 130 80 Z" fill="#ffffff"/>
-
-            <!-- Regular Blue Mover Cap (Shown when Xmas is OFF) -->
-            <g class="xmas-regular-cap">
-              <path d="M84 44 Q86 16 120 16 Q154 16 156 44 Z" fill="url(#capBlueGrad)" stroke="#0f172a" stroke-width="3.5"/>
-              <path d="M84 42 Q120 35 164 44 Q166 50 154 51 Q120 44 84 47 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
-              <rect x="109" y="22" width="22" height="13" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-              <text x="120" y="32" text-anchor="middle" fill="#1e3a8a" font-family="Fredoka, sans-serif" font-weight="700" font-size="9.5">NP</text>
-            </g>
-
-            <!-- Festive Red Santa Hat (Shown when Xmas is ON) -->
-            <g class="xmas-only">
-              <path d="M84 40 Q94 6 138 10 Q162 12 172 30 Q152 24 146 36 Z" fill="#ef233c" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
-              <rect x="80" y="34" width="80" height="13" rx="6.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
-              <circle cx="173" cy="31" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
-            </g>
-
-            <!-- Right Arm -->
-            <g class="mover-wave-arm">
-              <path d="M156 112 Q182 118 176 146" fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round"/>
-              <circle cx="175" cy="148" r="9.5" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
-            </g>
-
-            <!-- Left Sleeve -->
-            <path d="M84 112 Q60 124 72 148" fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round"/>
-
-            <!-- Cardboard Moving Box + Holiday Ribbon + Holding Hands -->
-            <g class="mover-box-group">
-              <polygon points="78,134 120,124 162,134 120,144" fill="url(#boxTopGrad)" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
-              <rect x="78" y="134" width="84" height="48" rx="5" fill="url(#boxFrontGrad)" stroke="#78350f" stroke-width="3"/>
-              <rect x="114" y="128" width="12" height="54" fill="#ef233c" class="xmas-only"/>
-              <rect x="78" y="153" width="84" height="8" fill="#10b981" class="xmas-only"/>
-              <rect x="114" y="128" width="12" height="54" fill="rgba(255,255,255,0.45)" class="xmas-regular-cap"/>
-              <rect x="86" y="150" width="68" height="22" rx="4" fill="#1e3a8a"/>
-              <text x="120" y="160" text-anchor="middle" fill="#38bdf8" font-family="Fredoka, sans-serif" font-weight="700" font-size="7.5">NO PROBLEM</text>
-              <text x="120" y="169" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="7.5">MOVERS</text>
-              <circle cx="76" cy="156" r="9.5" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
-              <circle cx="164" cy="156" r="9.5" fill="url(#skinToneGrad)" stroke="#0f172a" stroke-width="3"/>
-            </g>
-          </svg>
-
-          <!-- Optional Chilbert Superhero Fallback -->
-          <svg id="chilbert-fallback-svg" viewBox="0 0 240 270" class="hidden w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
-            <path d="M62 110 L35 205 L120 190 L205 205 L178 110 Z" fill="#ef233c" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M78 205 L74 248 L106 248 L110 205 Z" fill="#0077b6" stroke="#ffffff" stroke-width="3.5"/>
-            <path d="M130 205 L134 248 L166 248 L162 205 Z" fill="#0077b6" stroke="#ffffff" stroke-width="3.5"/>
-            <rect x="74" y="96" width="92" height="108" rx="34" fill="#bde0fe" stroke="#ffffff" stroke-width="4"/>
-            <path d="M76 174 L164 174 L156 204 L120 212 L84 204 Z" fill="#ef233c" stroke="#ffffff" stroke-width="3"/>
-            <rect x="76" y="168" width="88" height="12" rx="4" fill="#ffb703" stroke="#1d3557" stroke-width="2.5"/>
-            <polygon points="120,108 148,118 142,146 120,158 98,146 92,118" fill="#1d3557" stroke="#ffb703" stroke-width="3.5"/>
-            <text x="120" y="140" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">NP</text>
-            <circle cx="88" cy="36" r="12" fill="#bde0fe" stroke="#ffffff" stroke-width="3.5"/>
-            <circle cx="152" cy="36" r="12" fill="#bde0fe" stroke="#ffffff" stroke-width="3.5"/>
-            <rect x="82" y="34" width="76" height="68" rx="32" fill="#bde0fe" stroke="#ffffff" stroke-width="4"/>
-            <ellipse cx="120" cy="76" rx="22" ry="16" fill="#ffffff"/>
-            <ellipse cx="120" cy="68" rx="9" ry="6" fill="#1d3557"/>
-            <circle cx="104" cy="56" r="5" fill="#1d3557"/>
-            <circle cx="136" cy="56" r="5" fill="#1d3557"/>
-            <path d="M108 82 Q120 92 132 82" fill="none" stroke="#1d3557" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M74 114 Q45 106 42 74" fill="none" stroke="#bde0fe" stroke-width="22" stroke-linecap="round"/>
-            <circle cx="42" cy="70" r="13" fill="#ef233c" stroke="#ffffff" stroke-width="3"/>
-            <path d="M40 62 L40 48 Q46 46 47 54 L47 62 Z" fill="#ef233c" stroke="#ffffff" stroke-width="2.5"/>
-            <path d="M166 114 Q194 128 184 156" fill="none" stroke="#bde0fe" stroke-width="22" stroke-linecap="round"/>
-            <circle cx="182" cy="158" r="13" fill="#ef233c" stroke="#ffffff" stroke-width="3"/>
-          </svg>
-
-          <!-- Custom Uploaded Mascot Image -->
-          <img id="chilbert-custom-img" src="" alt="No Problem Movers Mascot" class="hidden w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" />
-        </div>
-
-        <!-- Clean Speech Bubble -->
-        <div onclick="nextChilbertQuote()" class="speech-tail relative mb-12 sm:mb-16 bg-white text-[#091326] border-4 border-cyan-400 rounded-2xl px-4 py-3 shadow-2xl max-w-[230px] sm:max-w-[280px] cursor-pointer">
-          <div id="chilbert-greeting-header" class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#ef233c]">
-            HAPPY HOLIDAYS! 🎄
-          </div>
-          <div id="chilbert-speech-text" class="text-sm sm:text-lg font-extrabold leading-snug text-[#091326] mt-0.5">
-            Delivering holiday cheer on every move!
-          </div>
-        </div>
-      </div>
-
-      <!-- Subtle Bottom-Right Gesture Controls (Hidden in Fullscreen TV Mode) -->
-      <div class="hide-in-tv ml-auto mb-4 z-30 flex flex-wrap items-center gap-1.5 bg-[#112244]/90 border border-white/15 px-3 py-2 rounded-2xl shadow-lg">
-        <button onclick="switchBuiltInAvatar('mover')" id="btn-avatar-mover" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-400 text-[#091326] transition">📦 Box Mover</button>
-        <button onclick="switchBuiltInAvatar('chilbert')" id="btn-avatar-chilbert" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white/10 hover:bg-white/20 text-white transition">🐻‍❄️ Chilbert</button>
-        <span class="w-px h-4 bg-white/20 mx-0.5"></span>
-        <button onclick="setMascotState('walk')" id="btn-state-walk" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-400 text-[#091326]">🚶 Walk</button>
-        <button onclick="setMascotState('point')" id="btn-state-point" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white">👉 Gesture</button>
-        <button onclick="setMascotState('greet')" id="btn-state-greet" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white">👋 Wave</button>
-        <button onclick="setMascotState('celebrate')" id="btn-state-celebrate" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white">🎉 Cheer</button>
-        <button onclick="setMascotState('idle')" id="btn-state-idle" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white">🧍 Idle</button>
-      </div>
-    </section>
+    </div>
   </main>
 
   <!-- =========================================================
@@ -759,6 +831,15 @@
         <form id="job-form" onsubmit="handleJobSubmit(event)" class="space-y-4">
           <input type="hidden" id="job-id" />
 
+          <!-- Company Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase text-cyan-300 mb-1">Company / Division</label>
+            <select id="job-company" onchange="updateJobTypeOptionsForCompany()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#091326] border border-cyan-400/50 text-white font-extrabold">
+              <option value="npm">🚚 No Problem Movers (Local & Commercial Moves)</option>
+              <option value="contech">🛠️ Contech Pros (Restoration & Contents)</option>
+            </select>
+          </div>
+
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold uppercase text-cyan-300 mb-1">Date</label>
@@ -775,18 +856,25 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase text-cyan-300 mb-1">Customer / Job Name</label>
-            <input type="text" id="job-customer" required placeholder="e.g., Sarah Jenkins — 3BR House" class="w-full px-3.5 py-2.5 rounded-xl bg-[#091326] border border-white/20 text-white font-bold" />
+            <label class="block text-xs font-bold uppercase text-cyan-300 mb-1">Customer / Claim / Job Name</label>
+            <input type="text" id="job-customer" required placeholder="e.g., Sarah Jenkins — 3BR House or Claim #402" class="w-full px-3.5 py-2.5 rounded-xl bg-[#091326] border border-white/20 text-white font-bold" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold uppercase text-cyan-300 mb-1">Job Type</label>
               <select id="job-type" class="w-full px-3 py-2.5 rounded-xl bg-[#091326] border border-white/20 text-white font-bold">
-                <option value="Residential Move">Residential Move</option>
-                <option value="Commercial / Office">Commercial / Office</option>
-                <option value="Packing Service">Packing Service</option>
-                <option value="Heavy / Piano">Heavy / Piano</option>
+                <optgroup label="No Problem Movers">
+                  <option value="Residential Move">Residential Move</option>
+                  <option value="Commercial / Office">Commercial / Office</option>
+                  <option value="Packing Service">Packing Service</option>
+                  <option value="Heavy / Piano">Heavy / Piano</option>
+                </optgroup>
+                <optgroup label="Contech Pros (Restoration)">
+                  <option value="Packouts">Packouts</option>
+                  <option value="Cleaning">Cleaning</option>
+                  <option value="Return">Return</option>
+                </optgroup>
               </select>
             </div>
             <div>
@@ -840,15 +928,29 @@
         <div class="bg-[#112244] border border-white/15 rounded-3xl p-6 shadow-xl flex flex-col gap-4">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
             <div>
-              <h3 class="font-display text-lg font-bold text-white">🏢 Company Logo (Pinned Top)</h3>
-              <p class="text-xs text-slate-300">Upload your official logo file (white background removed automatically).</p>
+              <h3 class="font-display text-lg font-bold text-white">🚚 No Problem Movers Logo</h3>
+              <p class="text-xs text-slate-300">Upload official NPM logo (white background removed automatically).</p>
             </div>
             <div class="flex items-center gap-2">
               <label class="cursor-pointer px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#091326] font-extrabold text-xs shadow">
-                📁 Upload Logo
+                📁 Upload NPM Logo
                 <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden" />
               </label>
-              <button type="button" onclick="resetDefaultLogo()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Reset Logo</button>
+              <button type="button" onclick="resetDefaultLogo()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Reset</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div>
+              <h3 class="font-display text-lg font-bold text-amber-300">🛠️ Contech Pros Logo</h3>
+              <p class="text-xs text-slate-300">Upload official Contech Pros logo or use the built-in gold & black badge.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#091326] font-extrabold text-xs shadow">
+                📁 Upload Contech Logo
+                <input type="file" accept="image/*" onchange="handleContechLogoUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="resetContechLogo()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Reset</button>
             </div>
           </div>
 
@@ -888,53 +990,66 @@
     const MASCOT_IMG_KEY = 'npm_chilbert_img_v2';
     const MASCOT_CHOICE_KEY = 'npm_mascot_choice_v1';
     const LOGO_IMG_KEY = 'npm_company_logo_v1';
+    const CONTECH_LOGO_IMG_KEY = 'npm_contech_logo_v1';
     const XMAS_MODE_KEY = 'npm_xmas_decor_v1';
     const BG_THEME_KEY = 'npm_bg_theme_v1';
+    const LAYOUT_MODE_KEY = 'npm_layout_mode_v1';
+
+    const LAYOUT_MODES = [
+      { id: 'classic-tree', label: '📐 Layout: Split + Tree', perPage: 4 },
+      { id: 'dual-split', label: '📐 Layout: NPM | Contech', perPage: 8 },
+      { id: 'full-grid', label: '📐 Layout: 6-Card Wide', perPage: 6 },
+      { id: 'compact-rows', label: '📐 Layout: Dispatch Rows', perPage: 8 }
+    ];
 
     const BG_THEMES = [
       { id: 'winter', label: '🎨 Theme: Frost Light' },
-      { id: 'daylight', label: '🎨 Theme: Pure White' },
-      { id: 'blueprint', label: '🎨 Theme: Blueprint' },
-      { id: 'slate', label: '🎨 Theme: Executive' }
+      { id: 'blueprint', label: '🎨 Theme: Royal Blueprint' },
+      { id: 'slate', label: '🎨 Theme: Executive Slate' },
+      { id: 'daylight', label: '🎨 Theme: Pure Daylight' }
+    ];
+
+    const STATUS_STYLES = {
+      'Booked':        { bg: 'bg-blue-500/20',    text: 'text-blue-200',    border: 'border-blue-400/50',    dot: 'bg-blue-400' },
+      'Crew Assigned': { bg: 'bg-indigo-500/20',  text: 'text-indigo-200',  border: 'border-indigo-400/50',  dot: 'bg-indigo-400' },
+      'Ready':         { bg: 'bg-cyan-500/20',    text: 'text-cyan-200',    border: 'border-cyan-400/50',    dot: 'bg-cyan-400' },
+      'En Route':      { bg: 'bg-amber-500/20',   text: 'text-amber-200',   border: 'border-amber-400/50',   dot: 'bg-amber-400' },
+      'In Progress':   { bg: 'bg-emerald-500/20', text: 'text-emerald-200', border: 'border-emerald-400/50', dot: 'bg-emerald-400' },
+      'Completed':     { bg: 'bg-green-500/20',   text: 'text-green-200',   border: 'border-green-400/50',   dot: 'bg-green-400' },
+      'Delayed':       { bg: 'bg-red-500/30',     text: 'text-red-200',     border: 'border-red-400',        dot: 'bg-red-500' }
+    };
+
+    const MASCOT_QUOTES = [
+      "NPM & Contech Pros delivering holiday cheer!",
+      "Double-check furniture pads, shrink wrap & contents labels!",
+      "Every box & restoration item handled with care!",
+      "Drive safe on winter roads and stay hydrated!",
+      "On time, every time — No Problem!"
     ];
 
     let jobs = [];
     let activeDayFilter = 'today';
+    let activeCompanyFilter = 'all';
+    let autoRotateEnabled = false;
+    let autoRotateTimer = null;
     let currentPage = 0;
-    const CARDS_PER_PAGE = 4;
+    let CARDS_PER_PAGE = 4;
+    let currentLayoutMode = 'classic-tree';
     let currentMascotState = 'walk';
     let quoteIndex = 0;
-    let wakeLockSentinel = null;
-
-    const QUOTES = [
-      { header: "HAPPY HOLIDAYS! 🎄", text: "Delivering holiday cheer on every move!" },
-      { header: "ON THE MOVE! 📦", text: "Ready to lift & roll, team!" },
-      { header: "MERRY CHRISTMAS! 🎅", text: "Let's make this season bright & smooth!" },
-      { header: "CAREFUL & QUICK! ❄️", text: "Every gift & box handled with care!" },
-      { header: "GREAT JOB, CREW! ⭐", text: "No Problem Movers sleighs every job!" }
-    ];
-
-    const STATUS_STYLES = {
-      'Booked':        { bg: 'bg-slate-600/30',   text: 'text-slate-200',   border: 'border-slate-400/50',   dot: 'bg-slate-400' },
-      'Crew Assigned': { bg: 'bg-indigo-500/25',  text: 'text-indigo-200',  border: 'border-indigo-400/60',  dot: 'bg-indigo-400' },
-      'Ready':         { bg: 'bg-cyan-500/25',    text: 'text-cyan-200',    border: 'border-cyan-400/70',    dot: 'bg-cyan-400' },
-      'En Route':      { bg: 'bg-amber-500/25',   text: 'text-amber-200',   border: 'border-amber-400/70',   dot: 'bg-amber-400' },
-      'In Progress':   { bg: 'bg-sky-500/30',     text: 'text-sky-200',     border: 'border-sky-400/80',     dot: 'bg-sky-400' },
-      'Completed':     { bg: 'bg-emerald-500/25', text: 'text-emerald-200', border: 'border-emerald-400/70', dot: 'bg-emerald-400' },
-      'Delayed':       { bg: 'bg-red-500/30',     text: 'text-red-200',     border: 'border-red-400/80',     dot: 'bg-red-400' }
-    };
+    let cursorIdleTimer = null;
 
     function getLocalDateStr(offsetDays = 0) {
       const d = new Date();
       d.setDate(d.getDate() + offsetDays);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
     }
 
     function formatTime12(time24) {
-      if (!time24) return '--:--';
+      if (!time24) return 'TBD';
       const [hStr, mStr] = time24.split(':');
       let h = parseInt(hStr, 10);
       const ampm = h >= 12 ? 'PM' : 'AM';
@@ -955,85 +1070,78 @@
       if (!box) return;
       box.textContent = msg;
       box.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add('hidden'), 2800);
     }
 
-    function getSampleJobs() {
+    function getDefaultSampleJobs() {
       const today = getLocalDateStr(0);
       const tomorrow = getLocalDateStr(1);
       return [
         {
-          id: 'job-1',
+          id: 'job_1',
+          company: 'npm',
           date: today,
           startTime: '08:00',
           customer: 'Sarah Jenkins — 3BR House',
           jobType: 'Residential Move',
+          status: 'In Progress',
           pickup: '142 Maple Ave, Mississauga',
-          destination: '880 Lakeshore Rd E, Oakville',
-          crew: 'Marcus, Devon, Tyler',
-          truck: 'Truck 1 (26ft)',
-          status: 'In Progress'
+          destination: '880 Lakeshore Rd E, Mississauga',
+          crew: 'Marcus, Devon, Chris',
+          truck: 'Truck 1 (26ft)'
         },
         {
-          id: 'job-2',
+          id: 'job_2',
+          company: 'contech',
           date: today,
-          startTime: '10:30',
-          customer: 'NorthStar Tech Office',
-          jobType: 'Commercial / Office',
-          pickup: '200 Matheson Blvd W',
-          destination: '5500 Explorer Dr, Suite 400',
-          crew: 'Andre, Liam',
-          truck: 'Truck 2 (20ft)',
-          status: 'En Route'
+          startTime: '09:30',
+          customer: 'Claim #408 — Patel Residence',
+          jobType: 'Packouts',
+          status: 'En Route',
+          pickup: '55 Burnhamthorpe Rd W, Mississauga',
+          destination: 'Contech Climate Vault #2',
+          crew: 'Tyler, Sam',
+          truck: 'Truck 2 (20ft)'
         },
         {
-          id: 'job-3',
+          id: 'job_3',
+          company: 'contech',
           date: today,
-          startTime: '13:30',
-          customer: 'Elena Rostova — Condo Move',
-          jobType: 'Residential Move',
-          pickup: '33 Burnhamthorpe Rd W',
-          destination: '77 Harbour Square, Toronto',
-          crew: 'Mike, Carlos',
-          truck: 'Truck 3 (26ft)',
-          status: 'Ready'
+          startTime: '11:30',
+          customer: 'Claim #392 — Thompson Estate',
+          jobType: 'Cleaning',
+          status: 'Crew Assigned',
+          pickup: 'Contech Ultrasonic Bay A',
+          destination: '310 Eglinton Ave W, Toronto',
+          crew: 'Jordan, Alex',
+          truck: 'Sprinter Van'
         },
         {
-          id: 'job-4',
+          id: 'job_4',
+          company: 'contech',
           date: today,
-          startTime: '16:00',
-          customer: 'Oakridge Piano & Safe',
-          jobType: 'Heavy / Piano',
-          pickup: '910 Dundas St W',
-          destination: '1240 Hurontario St',
-          crew: 'Marcus, Andre',
-          truck: 'Sprinter Van',
-          status: 'Crew Assigned'
+          startTime: '14:00',
+          customer: 'Claim #375 — Miller Family',
+          jobType: 'Return',
+          status: 'Ready',
+          pickup: 'Contech Storage Vault #1',
+          destination: '1900 Derry Rd W, Mississauga',
+          crew: 'Liam, Noah',
+          truck: 'Truck 3 (26ft)'
         },
         {
-          id: 'job-5',
+          id: 'job_5',
+          company: 'npm',
           date: tomorrow,
           startTime: '08:30',
-          customer: 'David & Priya Patel',
-          jobType: 'Residential Move',
-          pickup: '44 Creditview Rd',
-          destination: '1920 Erin Mills Pkwy',
-          crew: 'Marcus, Devon, Liam',
-          truck: 'Truck 1 (26ft)',
-          status: 'Booked'
-        },
-        {
-          id: 'job-6',
-          date: tomorrow,
-          startTime: '11:00',
-          customer: 'Harbourview Dental Clinic',
+          customer: 'Oakville Tech Solutions Office',
           jobType: 'Commercial / Office',
-          pickup: '180 Queens Quay W',
-          destination: '300 Front St W',
-          crew: 'Mike, Carlos, Tyler',
-          truck: 'Truck 3 (26ft)',
-          status: 'Crew Assigned'
+          status: 'Booked',
+          pickup: '400 Speers Rd, Oakville',
+          destination: '1200 Burloak Dr, Burlington',
+          crew: 'Marcus, Devon, Tyler',
+          truck: 'Truck 1 (26ft)'
         }
       ];
     }
@@ -1041,11 +1149,16 @@
     function loadJobs() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        jobs = raw ? JSON.parse(raw) : getSampleJobs();
-        if (!raw) saveJobs();
-      } catch (e) {
-        jobs = getSampleJobs();
-      }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            jobs = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      jobs = getDefaultSampleJobs();
+      saveJobs();
     }
 
     function saveJobs() {
@@ -1054,85 +1167,166 @@
       } catch (e) {}
     }
 
-    function resetSampleJobs() {
-      jobs = getSampleJobs();
-      saveJobs();
-      renderAll();
-      showToast('Sample jobs loaded!');
-    }
-
     function updateClockAndDate() {
       const now = new Date();
-      document.getElementById('live-date').textContent = now.toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
-      });
-      document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        second: '2-digit'
-      });
+      const dateEl = document.getElementById('live-date');
+      const clockEl = document.getElementById('live-clock');
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString('en-US', {
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      }
     }
 
     function setActiveDayFilter(day) {
       activeDayFilter = day;
       currentPage = 0;
-
       const btnToday = document.getElementById('day-tab-today');
       const btnTomorrow = document.getElementById('day-tab-tomorrow');
-      if (day === 'today') {
-        btnToday.className = 'px-4 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-cyan-400 text-[#091326] transition';
-        btnTomorrow.className = 'px-4 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-300 hover:text-white transition';
-      } else {
-        btnTomorrow.className = 'px-4 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-cyan-400 text-[#091326] transition';
-        btnToday.className = 'px-4 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-300 hover:text-white transition';
+      if (btnToday && btnTomorrow) {
+        if (day === 'today') {
+          btnToday.className = 'px-3.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-cyan-400 text-[#091326] transition';
+          btnTomorrow.className = 'px-3.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider text-slate-300 hover:text-white transition';
+        } else {
+          btnTomorrow.className = 'px-3.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-cyan-400 text-[#091326] transition';
+          btnToday.className = 'px-3.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider text-slate-300 hover:text-white transition';
+        }
       }
       renderJobsBoard();
+    }
+
+    function setActiveCompanyFilter(comp) {
+      activeCompanyFilter = comp;
+      currentPage = 0;
+      const tabs = {
+        all: document.getElementById('comp-tab-all'),
+        npm: document.getElementById('comp-tab-npm'),
+        contech: document.getElementById('comp-tab-contech')
+      };
+      Object.entries(tabs).forEach(([key, el]) => {
+        if (!el) return;
+        if (key === comp) {
+          el.className = 'px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-white text-[#091326] transition';
+        } else {
+          const color = key === 'npm' ? 'text-sky-300' : key === 'contech' ? 'text-amber-300' : 'text-slate-300';
+          el.className = `px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider ${color} hover:text-white transition`;
+        }
+      });
+      renderJobsBoard();
+    }
+
+    function toggleAutoRotate() {
+      autoRotateEnabled = !autoRotateEnabled;
+      const btn = document.getElementById('btn-auto-rotate');
+      if (btn) {
+        btn.textContent = autoRotateEnabled ? '🔄 Auto-Cycle: ON' : '🔄 Auto-Cycle: OFF';
+      }
+      clearInterval(autoRotateTimer);
+      if (autoRotateEnabled) {
+        const order = ['all', 'npm', 'contech'];
+        autoRotateTimer = setInterval(() => {
+          const nextIdx = (order.indexOf(activeCompanyFilter) + 1) % order.length;
+          setActiveCompanyFilter(order[nextIdx]);
+        }, 15000);
+        showToast('Auto-cycling between All, NPM & Contech Pros every 15s');
+      }
     }
 
     function renderJobsBoard() {
       const todayStr = getLocalDateStr(0);
       const tomorrowStr = getLocalDateStr(1);
 
-      const todayJobs = jobs.filter(j => j.date === todayStr).sort((a, b) => a.startTime.localeCompare(b.startTime));
-      const tomorrowJobs = jobs.filter(j => j.date === tomorrowStr).sort((a, b) => a.startTime.localeCompare(b.startTime));
+      const todayJobs = jobs.filter(j => j.date === todayStr);
+      const tomorrowJobs = jobs.filter(j => j.date === tomorrowStr);
 
-      document.getElementById('count-today').textContent = todayJobs.length;
-      document.getElementById('count-tomorrow').textContent = tomorrowJobs.length;
+      const countTodayEl = document.getElementById('count-today');
+      const countTomorrowEl = document.getElementById('count-tomorrow');
+      if (countTodayEl) countTodayEl.textContent = todayJobs.length;
+      if (countTomorrowEl) countTomorrowEl.textContent = tomorrowJobs.length;
 
-      const delayedJobs = todayJobs.filter(j => j.status === 'Delayed');
-      const delayBanner = document.getElementById('delayed-alert-banner');
-      if (delayedJobs.length > 0) {
-        delayBanner.classList.remove('hidden');
-        document.getElementById('delayed-alert-text').textContent =
-          `DELAYED: ${delayedJobs.map(j => `${j.customer} (${formatTime12(j.startTime)})`).join(' • ')}`;
-      } else {
-        delayBanner.classList.add('hidden');
+      const dayPool = (activeDayFilter === 'today' ? todayJobs : tomorrowJobs)
+        .slice()
+        .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
+
+      const countAllEl = document.getElementById('count-comp-all');
+      const countNpmEl = document.getElementById('count-comp-npm');
+      const countContechEl = document.getElementById('count-comp-contech');
+      if (countAllEl) countAllEl.textContent = dayPool.length;
+      if (countNpmEl) countNpmEl.textContent = dayPool.filter(j => (j.company || 'npm') === 'npm').length;
+      if (countContechEl) countContechEl.textContent = dayPool.filter(j => j.company === 'contech').length;
+
+      // Delayed Alert Banner
+      const delayedJob = dayPool.find(j => j.status === 'Delayed');
+      const alertBanner = document.getElementById('delayed-alert-banner');
+      const alertText = document.getElementById('delayed-alert-text');
+      if (alertBanner && alertText) {
+        if (delayedJob) {
+          alertBanner.classList.remove('hidden');
+          alertText.textContent = `DELAYED: ${delayedJob.customer} (${formatTime12(delayedJob.startTime)}) — Crew: ${delayedJob.crew}`;
+        } else {
+          alertBanner.classList.add('hidden');
+        }
       }
 
-      const activeList = activeDayFilter === 'today' ? todayJobs : tomorrowJobs;
+      const activeList = activeCompanyFilter === 'all'
+        ? dayPool
+        : dayPool.filter(j => (j.company || 'npm') === activeCompanyFilter);
+
       const grid = document.getElementById('jobs-grid-2x2');
+      const dualBoard = document.getElementById('dual-company-split-board');
       const paginationBar = document.getElementById('pagination-bar');
+
+      // Handle Side-by-Side Dual Company Split Interface
+      if (currentLayoutMode === 'dual-split') {
+        grid.classList.add('hidden');
+        paginationBar.classList.add('hidden');
+        dualBoard.classList.remove('hidden');
+
+        const npmJobs = dayPool.filter(j => (j.company || 'npm') === 'npm');
+        const contechJobs = dayPool.filter(j => j.company === 'contech');
+        document.getElementById('split-npm-count').textContent = `${npmJobs.length} JOBS`;
+        document.getElementById('split-contech-count').textContent = `${contechJobs.length} JOBS`;
+
+        document.getElementById('split-npm-list').innerHTML = npmJobs.length
+          ? npmJobs.map((j, i) => buildCompactBoardCard(j, i + 1)).join('')
+          : `<div class="text-center py-8 text-slate-300 font-bold">No NPM moves scheduled</div>`;
+
+        document.getElementById('split-contech-list').innerHTML = contechJobs.length
+          ? contechJobs.map((j, i) => buildCompactBoardCard(j, i + 1)).join('')
+          : `<div class="text-center py-8 text-slate-300 font-bold">No Contech jobs scheduled</div>`;
+        return;
+      } else {
+        dualBoard.classList.add('hidden');
+        grid.classList.remove('hidden');
+      }
 
       if (activeList.length === 0) {
         paginationBar.classList.add('hidden');
+        grid.className = 'grid grid-cols-1 gap-4';
         grid.innerHTML = `
-          <div class="col-span-1 md:col-span-2 bg-[#112244]/90 border-2 border-cyan-400/30 rounded-3xl p-10 text-center shadow-xl">
-            <div class="text-5xl mb-3">📦</div>
-            <div class="font-display text-3xl font-bold text-white mb-2">
-              No Jobs Scheduled for ${activeDayFilter === 'today' ? 'Today' : 'Tomorrow'}
-            </div>
-            <p class="text-lg text-cyan-200 font-semibold">
-              Click "⚙️ Edit Jobs" in the top-right to add a move.
-            </p>
+          <div class="bg-[#112244]/90 border-2 border-dashed border-cyan-400/50 rounded-3xl p-10 text-center shadow-xl">
+            <div class="text-4xl mb-2">📅</div>
+            <div class="font-display text-2xl font-bold text-white mb-1">No Jobs Scheduled for This Filter</div>
+            <p class="text-sm text-cyan-200 mb-4">Click "+ Add Job" to schedule a No Problem Movers or Contech Pros job.</p>
+            <button onclick="openQuickAddJob()" class="px-5 py-2.5 rounded-xl bg-cyan-400 text-[#091326] font-extrabold text-sm hover:bg-cyan-300 transition">
+              ➕ Add First Job
+            </button>
           </div>
         `;
         return;
       }
 
-      const totalPages = Math.ceil(activeList.length / CARDS_PER_PAGE);
+      const totalPages = Math.max(1, Math.ceil(activeList.length / CARDS_PER_PAGE));
       if (currentPage >= totalPages) currentPage = 0;
 
       if (totalPages > 1) {
@@ -1144,59 +1338,70 @@
 
       const slice = activeList.slice(currentPage * CARDS_PER_PAGE, (currentPage + 1) * CARDS_PER_PAGE);
 
+      if (currentLayoutMode === 'compact-rows') {
+        grid.className = 'grid grid-cols-1 gap-3';
+        grid.innerHTML = slice.map((job, idx) => buildCompactBoardCard(job, currentPage * CARDS_PER_PAGE + idx + 1)).join('');
+        return;
+      } else if (currentLayoutMode === 'full-grid') {
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4';
+      } else {
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 md:grid-rows-2 md:grid-flow-col gap-4 sm:gap-5';
+      }
+
       grid.innerHTML = slice.map((job, idx) => {
         const st = STATUS_STYLES[job.status] || STATUS_STYLES['Booked'];
-        const jobNumber = currentPage * CARDS_PER_PAGE + idx + 1;
-        const delayMs = idx * 180;
+        const theme = getContechColorTheme(job);
+        const isContech = job.company === 'contech';
+        const displayNum = currentPage * CARDS_PER_PAGE + idx + 1;
+        const companyBadge = isContech
+          ? `<span class="px-2.5 py-0.5 rounded-md bg-black text-amber-300 border border-amber-400/80 text-[11px] font-black uppercase tracking-wider">🛠️ CONTECH PROS</span>`
+          : `<span class="px-2.5 py-0.5 rounded-md bg-sky-500/25 text-sky-200 border border-sky-400/60 text-[11px] font-black uppercase tracking-wider">🚚 NPM MOVE</span>`;
 
         return `
-          <article style="animation-delay: ${delayMs}ms;" class="job-card-seq bg-[#112244] border-2 ${st.border} rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between gap-4 relative overflow-hidden">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-xl bg-cyan-400 text-[#091326] font-display font-bold text-xl flex items-center justify-center shadow">
-                  ${jobNumber}
-                </span>
-                <span class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wide">
-                  ${formatTime12(job.startTime)}
-                </span>
+          <div style="animation-delay: ${idx * 110}ms" class="job-card-seq ${theme.cardBg} border-2 ${theme.border} rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl ${theme.numBadge} font-display font-bold text-lg flex items-center justify-center shadow shrink-0">${displayNum}</span>
+                <div>
+                  <div class="font-display text-xl sm:text-2xl font-bold text-white leading-none">${formatTime12(job.startTime)}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    ${companyBadge}
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-black uppercase ${theme.typeBadge}">${escapeHtml(job.jobType)}</span>
+                  </div>
+                </div>
               </div>
 
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider border ${st.bg} ${st.text} ${st.border}">
-                <span class="w-2.5 h-2.5 rounded-full ${st.dot}"></span>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase border ${st.bg} ${st.text} ${st.border} flex items-center gap-1.5 shrink-0">
+                <span class="w-2 h-2 rounded-full ${st.dot}"></span>
                 ${escapeHtml(job.status)}
               </span>
             </div>
 
-            <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-0.5">
-                ${escapeHtml(job.jobType)}
-              </div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
-                ${escapeHtml(job.customer)}
-              </h2>
+            <div class="font-extrabold text-base sm:text-lg text-white leading-snug">
+              ${escapeHtml(job.customer)}
             </div>
 
-            <div class="bg-[#091326]/80 rounded-2xl p-3.5 space-y-1.5 border border-white/10 text-sm sm:text-base">
+            <div class="bg-black/25 rounded-2xl p-3 space-y-1.5 text-xs sm:text-sm font-semibold text-slate-100 border border-white/10">
               <div class="flex items-start gap-2">
-                <span class="font-extrabold text-cyan-400 shrink-0">FROM:</span>
-                <span class="font-semibold text-slate-100 truncate">${escapeHtml(job.pickup)}</span>
+                <span class="text-cyan-300 font-black shrink-0">${isContech ? 'SITE:' : 'FROM:'}</span>
+                <span class="leading-snug">${escapeHtml(job.pickup)}</span>
               </div>
               <div class="flex items-start gap-2">
-                <span class="font-extrabold text-[#ef233c] shrink-0">TO:</span>
-                <span class="font-semibold text-slate-100 truncate">${escapeHtml(job.destination)}</span>
+                <span class="text-red-400 font-black shrink-0">${isContech ? 'DEST:' : 'TO:'}</span>
+                <span class="leading-snug">${escapeHtml(job.destination)}</span>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-sm sm:text-base font-bold">
-              <div class="flex items-center gap-2 text-white">
+            <div class="flex items-center justify-between gap-2 pt-1 text-xs sm:text-sm font-bold text-slate-200">
+              <div class="flex items-center gap-1.5 truncate">
                 <span>👷</span>
-                <span>${escapeHtml(job.crew)}</span>
+                <span class="truncate">${escapeHtml(job.crew)}</span>
               </div>
-              <div class="px-3 py-1 rounded-xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-extrabold">
-                🚚 ${escapeHtml(job.truck)}
+              <div class="px-2.5 py-1 rounded-lg bg-white/10 text-cyan-200 font-extrabold text-xs shrink-0">
+                🚛 ${escapeHtml(job.truck)}
               </div>
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
@@ -1211,279 +1416,264 @@
       renderJobsBoard();
     }
 
-    function setMascotState(state) {
-      currentMascotState = state;
-      const stage = document.getElementById('mascot-stage');
-      if (!stage) return;
-
-      stage.classList.remove('state-idle', 'state-walk', 'state-greet', 'state-point', 'state-celebrate', 'mascot-patrol-active');
-      stage.classList.add(`state-${state}`);
-      if (state === 'walk') {
-        stage.classList.add('mascot-patrol-active');
+    function getContechColorTheme(job) {
+      const isContech = job.company === 'contech';
+      if (!isContech) {
+        return {
+          cardBg: 'bg-[#112244]',
+          border: 'border-sky-400/70',
+          numBadge: 'bg-cyan-400 text-[#091326]',
+          typeBadge: 'bg-sky-500/25 text-cyan-200 border border-sky-400/60'
+        };
       }
-
-      ['walk', 'point', 'greet', 'celebrate', 'idle'].forEach(s => {
-        const btn = document.getElementById(`btn-state-${s}`);
-        if (!btn) return;
-        btn.className = s === state
-          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-400 text-[#091326]'
-          : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white';
-      });
-    }
-
-    function nextChilbertQuote() {
-      quoteIndex = (quoteIndex + 1) % QUOTES.length;
-      const q = QUOTES[quoteIndex];
-      const h = document.getElementById('chilbert-greeting-header');
-      const t = document.getElementById('chilbert-speech-text');
-      if (h) h.textContent = q.header;
-      if (t) t.textContent = q.text;
-    }
-
-    function initChristmasSnowflakes() {
-      const layer = document.getElementById('xmas-snow-layer');
-      if (!layer || layer.children.length > 0) return;
-      const flakes = ['❄', '❅', '❆', '•'];
-      for (let i = 0; i < 36; i++) {
-        const span = document.createElement('span');
-        span.className = 'xmas-snowflake';
-        span.textContent = flakes[i % flakes.length];
-        span.style.left = `${Math.random() * 100}vw`;
-        span.style.fontSize = `${10 + Math.random() * 14}px`;
-        span.style.animationDuration = `${7 + Math.random() * 9}s`;
-        span.style.animationDelay = `${-Math.random() * 12}s`;
-        layer.appendChild(span);
+      const jt = (job.jobType || '').toLowerCase();
+      if (jt.includes('packout')) {
+        return {
+          cardBg: 'bg-gradient-to-r from-[#2b1d0d] to-[#17120b]',
+          border: 'border-amber-400',
+          numBadge: 'bg-amber-400 text-[#09090b]',
+          typeBadge: 'bg-amber-500/25 text-amber-200 border border-amber-400/80'
+        };
+      } else if (jt.includes('clean')) {
+        return {
+          cardBg: 'bg-gradient-to-r from-[#23133b] to-[#120c21]',
+          border: 'border-purple-400',
+          numBadge: 'bg-purple-400 text-[#09090b]',
+          typeBadge: 'bg-purple-500/25 text-purple-200 border border-purple-400/80'
+        };
       }
+      return {
+        cardBg: 'bg-gradient-to-r from-[#0c2d25] to-[#081a16]',
+        border: 'border-emerald-400',
+        numBadge: 'bg-emerald-400 text-[#09090b]',
+        typeBadge: 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/80'
+      };
     }
 
-    function applyChristmasState() {
-      const isOff = localStorage.getItem(XMAS_MODE_KEY) === 'off';
-      const btn = document.getElementById('btn-xmas-toggle');
-      const schedCol = document.getElementById('schedules-column');
-      if (isOff) {
-        document.body.classList.add('xmas-off');
-        if (schedCol) {
-          schedCol.classList.remove('lg:col-span-8');
-          schedCol.classList.add('lg:col-span-12');
-        }
-        if (btn) {
-          btn.textContent = '🎄 Xmas: OFF';
-          btn.className = 'hide-in-tv px-3.5 py-2.5 rounded-xl font-extrabold text-sm bg-[#112244] text-slate-300 border border-white/20 hover:bg-white/15 transition shadow-lg';
-        }
-      } else {
-        document.body.classList.remove('xmas-off');
-        if (schedCol) {
-          schedCol.classList.remove('lg:col-span-12');
-          schedCol.classList.add('lg:col-span-8');
-        }
-        initChristmasSnowflakes();
-        if (btn) {
-          btn.textContent = '🎄 Xmas: ON';
-          btn.className = 'hide-in-tv px-3.5 py-2.5 rounded-xl font-extrabold text-sm bg-emerald-600/90 text-white border border-emerald-300/60 hover:bg-emerald-500 transition shadow-lg';
-        }
-      }
+    function buildCompactBoardCard(job, num) {
+      const theme = getContechColorTheme(job);
+      const isContech = job.company === 'contech';
+      const st = STATUS_STYLES[job.status] || STATUS_STYLES['Booked'];
+      const compTag = isContech
+        ? '<span class="px-2 py-0.5 rounded bg-black text-amber-300 border border-amber-400/70 text-[10px] font-black uppercase">CONTECH</span>'
+        : '<span class="px-2 py-0.5 rounded bg-sky-500/25 text-sky-200 border border-sky-400/60 text-[10px] font-black uppercase">NPM</span>';
+
+      return `
+        <div class="${theme.cardBg} border-2 ${theme.border} rounded-2xl px-4 py-3 shadow-lg flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-[200px]">
+            <span class="w-8 h-8 rounded-lg ${theme.numBadge} font-display font-bold text-base flex items-center justify-center shrink-0">${num}</span>
+            <div>
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="font-display text-lg font-bold text-white">${formatTime12(job.startTime)}</span>
+                ${compTag}
+                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${theme.typeBadge}">${escapeHtml(job.jobType)}</span>
+              </div>
+              <div class="font-bold text-sm sm:text-base text-white">${escapeHtml(job.customer)}</div>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-200 font-semibold flex-1 min-w-[200px]">
+            <div><span class="text-cyan-300 font-extrabold">FROM:</span> ${escapeHtml(job.pickup)}</div>
+            <div><span class="text-red-400 font-extrabold">TO:</span> ${escapeHtml(job.destination)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-bold text-slate-200 bg-black/30 px-2.5 py-1 rounded-lg">👷 ${escapeHtml(job.crew)}</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase border ${st.bg} ${st.text} ${st.border}">${escapeHtml(job.status)}</span>
+          </div>
+        </div>
+      `;
     }
 
-    function toggleChristmasDecor() {
-      const currentlyOff = document.body.classList.contains('xmas-off');
-      localStorage.setItem(XMAS_MODE_KEY, currentlyOff ? 'on' : 'off');
-      applyChristmasState();
-      showToast(currentlyOff ? '🎄 Christmas Decor ON!' : 'Christmas Decor turned OFF');
+    function applyLayoutInterface() {
+      const saved = localStorage.getItem(LAYOUT_MODE_KEY) || 'classic-tree';
+      const found = LAYOUT_MODES.find(m => m.id === saved) || LAYOUT_MODES[0];
+      currentLayoutMode = found.id;
+      CARDS_PER_PAGE = found.perPage;
+      document.body.classList.remove('layout-classic-tree', 'layout-dual-split', 'layout-full-grid', 'layout-compact-rows');
+      document.body.classList.add(`layout-${found.id}`);
+      const btn = document.getElementById('btn-layout-mode');
+      if (btn) btn.textContent = found.label;
+    }
+
+    function cycleLayoutInterface() {
+      const idx = LAYOUT_MODES.findIndex(m => m.id === currentLayoutMode);
+      const next = LAYOUT_MODES[(idx + 1) % LAYOUT_MODES.length];
+      localStorage.setItem(LAYOUT_MODE_KEY, next.id);
+      currentPage = 0;
+      applyLayoutInterface();
+      renderJobsBoard();
+      showToast(`Switched to ${next.label.replace('📐 Layout: ', '')}`);
     }
 
     function applyBackgroundTheme() {
       const saved = localStorage.getItem(BG_THEME_KEY) || 'winter';
-      const themeObj = BG_THEMES.find(t => t.id === saved) || BG_THEMES[0];
+      const found = BG_THEMES.find(t => t.id === saved) || BG_THEMES[0];
       document.body.classList.remove('bg-theme-winter', 'bg-theme-blueprint', 'bg-theme-slate', 'bg-theme-daylight');
-      document.body.classList.add(`bg-theme-${themeObj.id}`);
+      document.body.classList.add(`bg-theme-${found.id}`);
       const btn = document.getElementById('btn-bg-theme');
-      if (btn) btn.textContent = themeObj.label;
+      if (btn) btn.textContent = found.label;
     }
 
     function cycleBackgroundTheme() {
-      const current = localStorage.getItem(BG_THEME_KEY) || 'winter';
-      const idx = BG_THEMES.findIndex(t => t.id === current);
+      const saved = localStorage.getItem(BG_THEME_KEY) || 'winter';
+      const idx = BG_THEMES.findIndex(t => t.id === saved);
       const next = BG_THEMES[(idx + 1) % BG_THEMES.length];
       localStorage.setItem(BG_THEME_KEY, next.id);
       applyBackgroundTheme();
-      showToast(`Background switched: ${next.label.replace('🎨 Theme: ', '')}`);
+      showToast(`Theme: ${next.label.replace('🎨 Theme: ', '')}`);
     }
 
-    function triggerChilbertCelebration() {
-      setMascotState('celebrate');
-      const h = document.getElementById('chilbert-greeting-header');
-      const t = document.getElementById('chilbert-speech-text');
-      if (h) h.textContent = 'JOB COMPLETED! 🎉';
-      if (t) t.textContent = 'Awesome work, No Problem Movers!';
-      spawnConfetti();
-      setTimeout(() => setMascotState('walk'), 4500);
+    function applyChristmasState() {
+      const isOff = localStorage.getItem(XMAS_MODE_KEY) === 'off';
+      document.body.classList.toggle('xmas-off', isOff);
+      const btn = document.getElementById('btn-xmas-toggle');
+      if (btn) btn.textContent = isOff ? '🎄 Xmas: OFF' : '🎄 Xmas: ON';
     }
 
-    function spawnConfetti() {
-      const container = document.getElementById('confetti-container');
-      if (!container) return;
-      const colors = ['#00d2ff', '#ef233c', '#ffb703', '#10b981', '#ffffff'];
-      for (let i = 0; i < 45; i++) {
-        const el = document.createElement('div');
-        el.className = 'confetti-piece rounded-sm';
-        el.style.left = `${Math.random() * 100}vw`;
-        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        el.style.animationDuration = `${2 + Math.random() * 2}s`;
-        container.appendChild(el);
-        setTimeout(() => el.remove(), 4200);
+    function toggleChristmasDecor() {
+      const isCurrentlyOff = document.body.classList.contains('xmas-off');
+      localStorage.setItem(XMAS_MODE_KEY, isCurrentlyOff ? 'on' : 'off');
+      applyChristmasState();
+    }
+
+    function initSnowflakes() {
+      const layer = document.getElementById('xmas-snow-layer');
+      if (!layer) return;
+      const flakes = ['❄', '❅', '❆', '•'];
+      let html = '';
+      for (let i = 0; i < 28; i++) {
+        const left = Math.round((i / 28) * 98 + (i % 3));
+        const duration = 9 + (i % 8) * 1.4;
+        const delay = -(i * 0.7);
+        const size = 12 + (i % 4) * 5;
+        const char = flakes[i % flakes.length];
+        html += `<span class="xmas-snowflake" style="left:${left}%; font-size:${size}px; animation-duration:${duration}s; animation-delay:${delay}s;">${char}</span>`;
       }
+      layer.innerHTML = html;
+    }
+
+    function setMascotState(state) {
+      currentMascotState = state;
+      const stage = document.getElementById('mascot-stage');
+      if (!stage) return;
+      stage.classList.remove('state-idle', 'state-walk', 'state-greet', 'state-point', 'state-celebrate');
+      stage.classList.add(`state-${state}`);
+    }
+
+    function nextChilbertQuote() {
+      quoteIndex = (quoteIndex + 1) % MASCOT_QUOTES.length;
+      const speechEl = document.getElementById('chilbert-speech-text');
+      if (speechEl) speechEl.textContent = MASCOT_QUOTES[quoteIndex];
+      setMascotState('greet');
+      setTimeout(() => setMascotState('walk'), 2400);
     }
 
     window.renderMascotAppearance = function() {
-      const customData = localStorage.getItem(MASCOT_IMG_KEY);
+      const customImg = localStorage.getItem(MASCOT_IMG_KEY);
       const choice = localStorage.getItem(MASCOT_CHOICE_KEY) || 'mover';
-      const imgEl = document.getElementById('chilbert-custom-img');
       const moverSvg = document.getElementById('avatar-mover-svg');
       const chilbertSvg = document.getElementById('chilbert-fallback-svg');
-      const btnMover = document.getElementById('btn-avatar-mover');
-      const btnChilbert = document.getElementById('btn-avatar-chilbert');
+      const customEl = document.getElementById('chilbert-custom-img');
+      if (!moverSvg || !chilbertSvg || !customEl) return;
 
-      if (!moverSvg || !chilbertSvg || !imgEl) return;
+      moverSvg.classList.add('hidden');
+      chilbertSvg.classList.add('hidden');
+      customEl.classList.add('hidden');
 
-      if (customData) {
-        imgEl.src = customData;
-        imgEl.classList.remove('hidden');
-        moverSvg.classList.add('hidden');
-        chilbertSvg.classList.add('hidden');
-        if (btnMover) btnMover.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white/10 hover:bg-white/20 text-white transition';
-        if (btnChilbert) btnChilbert.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white/10 hover:bg-white/20 text-white transition';
+      if (customImg) {
+        customEl.src = customImg;
+        customEl.classList.remove('hidden');
       } else if (choice === 'chilbert') {
-        imgEl.classList.add('hidden');
-        moverSvg.classList.add('hidden');
         chilbertSvg.classList.remove('hidden');
-        if (btnChilbert) btnChilbert.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-cyan-400 text-[#091326] transition';
-        if (btnMover) btnMover.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white/10 hover:bg-white/20 text-white transition';
       } else {
-        imgEl.classList.add('hidden');
-        chilbertSvg.classList.add('hidden');
         moverSvg.classList.remove('hidden');
-        if (btnMover) btnMover.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-400 text-[#091326] transition';
-        if (btnChilbert) btnChilbert.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white/10 hover:bg-white/20 text-white transition';
       }
     };
 
-    function handleChilbertUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          try {
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const d = imgData.data;
-            const cornerBrightness = (d[0] + d[1] + d[2]) / 3;
-            if (cornerBrightness < 35) {
-              for (let i = 0; i < d.length; i += 4) {
-                if (d[i] < 28 && d[i + 1] < 28 && d[i + 2] < 28) {
-                  d[i + 3] = 0;
-                }
-              }
-              ctx.putImageData(imgData, 0, 0);
-            }
-          } catch (err) {}
-          localStorage.setItem(MASCOT_IMG_KEY, canvas.toDataURL('image/png'));
-          window.renderMascotAppearance();
-          showToast('Custom mascot uploaded!');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
+    function renderCompanyLogos() {
+      const npmLogo = localStorage.getItem(LOGO_IMG_KEY);
+      const npmImg = document.getElementById('fixed-top-logo-img');
+      const npmSvg = document.getElementById('fixed-top-logo-svg');
+      if (npmImg && npmSvg) {
+        if (npmLogo) {
+          npmImg.src = npmLogo;
+          npmImg.classList.remove('hidden');
+          npmSvg.classList.add('hidden');
+        } else {
+          npmImg.classList.add('hidden');
+          npmSvg.classList.remove('hidden');
+        }
+      }
 
-    function renderLogoAppearance() {
-      const customLogo = localStorage.getItem(LOGO_IMG_KEY);
-      const logoImg = document.getElementById('fixed-top-logo-img');
-      const logoSvg = document.getElementById('fixed-top-logo-svg');
-      if (!logoImg || !logoSvg) return;
-
-      if (customLogo) {
-        logoImg.src = customLogo;
-        logoImg.classList.remove('hidden');
-        logoSvg.classList.add('hidden');
-      } else {
-        logoImg.classList.add('hidden');
-        logoSvg.classList.remove('hidden');
+      const contechLogo = localStorage.getItem(CONTECH_LOGO_IMG_KEY);
+      const contechImg = document.getElementById('contech-logo-img');
+      const contechSvg = document.getElementById('contech-logo-svg');
+      if (contechImg && contechSvg) {
+        if (contechLogo) {
+          contechImg.src = contechLogo;
+          contechImg.classList.remove('hidden');
+          contechSvg.classList.add('hidden');
+        } else {
+          contechImg.classList.add('hidden');
+          contechSvg.classList.remove('hidden');
+        }
       }
     }
 
-    function handleLogoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          try {
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const d = imgData.data;
-            for (let i = 0; i < d.length; i += 4) {
-              if (d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235) {
-                d[i + 3] = 0;
-              }
-            }
-            ctx.putImageData(imgData, 0, 0);
-          } catch (err) {}
-          localStorage.setItem(LOGO_IMG_KEY, canvas.toDataURL('image/png'));
-          renderLogoAppearance();
-          showToast('Official company logo pinned!');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetDefaultLogo() {
-      localStorage.removeItem(LOGO_IMG_KEY);
-      renderLogoAppearance();
-      showToast('Default emblem restored!');
-    }
-
-    function switchView(view) {
+    function switchView(viewName) {
       const dash = document.getElementById('view-dashboard');
       const admin = document.getElementById('view-admin');
-      const btnTV = document.getElementById('btn-view-tv');
+      const btnTv = document.getElementById('btn-view-tv');
       const btnAdmin = document.getElementById('btn-view-admin');
-
-      if (view === 'admin') {
+      if (viewName === 'admin') {
         dash.classList.add('hidden');
         admin.classList.remove('hidden');
-        btnTV.classList.remove('hidden');
+        btnTv.classList.remove('hidden');
         btnAdmin.classList.add('hidden');
         renderAdminJobsList();
       } else {
         admin.classList.add('hidden');
         dash.classList.remove('hidden');
+        btnTv.classList.add('hidden');
         btnAdmin.classList.remove('hidden');
-        btnTV.classList.add('hidden');
         renderJobsBoard();
       }
     }
 
-    function setFormDateOffset(days) {
-      document.getElementById('job-date').value = getLocalDateStr(days);
+    function openQuickAddJob() {
+      resetJobForm();
+      switchView('admin');
     }
 
-    function handleJobSubmit(event) {
-      event.preventDefault();
+    function setFormDateOffset(offset) {
+      const dateInput = document.getElementById('job-date');
+      if (dateInput) dateInput.value = getLocalDateStr(offset);
+    }
+
+    function updateJobTypeOptionsForCompany() {
+      const comp = document.getElementById('job-company').value;
+      const typeSel = document.getElementById('job-type');
+      if (!typeSel) return;
+      typeSel.value = comp === 'contech' ? 'Packouts' : 'Residential Move';
+    }
+
+    function resetJobForm() {
+      const form = document.getElementById('job-form');
+      if (form) form.reset();
+      document.getElementById('job-id').value = '';
+      document.getElementById('job-date').value = getLocalDateStr(activeDayFilter === 'tomorrow' ? 1 : 0);
+      document.getElementById('job-time').value = '09:00';
+      document.getElementById('form-title').textContent = '➕ Add New Job';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+    }
+
+    function handleJobSubmit(e) {
+      e.preventDefault();
       const id = document.getElementById('job-id').value;
-      const newJob = {
-        id: id || `job-${Date.now()}`,
+      const wasCompleted = id && jobs.find(j => j.id === id)?.status !== 'Completed' && document.getElementById('job-status').value === 'Completed';
+
+      const jobData = {
+        id: id || ('job_' + Date.now()),
+        company: document.getElementById('job-company').value,
         date: document.getElementById('job-date').value,
         startTime: document.getElementById('job-time').value,
         customer: document.getElementById('job-customer').value.trim(),
@@ -1495,32 +1685,26 @@
         truck: document.getElementById('job-truck').value
       };
 
-      const prevJob = jobs.find(j => j.id === id);
-      const justCompleted = newJob.status === 'Completed' && (!prevJob || prevJob.status !== 'Completed');
-
       if (id) {
-        jobs = jobs.map(j => (j.id === id ? newJob : j));
-        showToast('Job updated!');
+        const idx = jobs.findIndex(j => j.id === id);
+        if (idx !== -1) jobs[idx] = jobData;
+        showToast('✅ Job updated!');
       } else {
-        jobs.push(newJob);
-        showToast('New job added!');
+        jobs.push(jobData);
+        showToast('✅ Job added to TV board!');
       }
 
       saveJobs();
       resetJobForm();
       renderAdminJobsList();
-      renderJobsBoard();
-
-      if (justCompleted) {
-        switchView('dashboard');
-        triggerChilbertCelebration();
-      }
+      if (wasCompleted) triggerConfettiCelebration();
     }
 
     function editJob(id) {
       const job = jobs.find(j => j.id === id);
       if (!job) return;
       document.getElementById('job-id').value = job.id;
+      document.getElementById('job-company').value = job.company || 'npm';
       document.getElementById('job-date').value = job.date;
       document.getElementById('job-time').value = job.startTime;
       document.getElementById('job-customer').value = job.customer;
@@ -1530,7 +1714,6 @@
       document.getElementById('job-destination').value = job.destination;
       document.getElementById('job-crew').value = job.crew;
       document.getElementById('job-truck').value = job.truck;
-
       document.getElementById('form-title').textContent = '✏️ Edit Job';
       document.getElementById('btn-cancel-edit').classList.remove('hidden');
     }
@@ -1539,105 +1722,175 @@
       jobs = jobs.filter(j => j.id !== id);
       saveJobs();
       renderAdminJobsList();
-      renderJobsBoard();
-      showToast('Job deleted.');
-    }
-
-    function resetJobForm() {
-      document.getElementById('job-form').reset();
-      document.getElementById('job-id').value = '';
-      document.getElementById('job-date').value = getLocalDateStr(0);
-      document.getElementById('job-time').value = '09:00';
-      document.getElementById('form-title').textContent = '➕ Add New Job';
-      document.getElementById('btn-cancel-edit').classList.add('hidden');
+      showToast('🗑️ Job removed');
     }
 
     function renderAdminJobsList() {
-      const container = document.getElementById('admin-jobs-list');
-      if (!container) return;
-
-      const sorted = [...jobs].sort((a, b) => `${a.date} ${a.startTime}`.localeCompare(`${b.date} ${b.startTime}`));
-      if (sorted.length === 0) {
-        container.innerHTML = `<div class="text-slate-400 text-sm font-semibold py-6 text-center">No jobs scheduled yet.</div>`;
-        return;
-      }
-
-      container.innerHTML = sorted.map(job => `
-        <div class="bg-[#091326] border border-white/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-extrabold text-cyan-300">
-              ${escapeHtml(job.date)} • ${formatTime12(job.startTime)} • <span class="text-white">${escapeHtml(job.status)}</span>
+      const list = document.getElementById('admin-jobs-list');
+      if (!list) return;
+      const sorted = jobs.slice().sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+      list.innerHTML = sorted.map(job => {
+        const isContech = job.company === 'contech';
+        const badge = isContech
+          ? '<span class="px-2 py-0.5 rounded bg-black text-amber-300 border border-amber-400/70 text-[10px] font-black uppercase">CONTECH</span>'
+          : '<span class="px-2 py-0.5 rounded bg-sky-500/25 text-sky-200 border border-sky-400/60 text-[10px] font-black uppercase">NPM</span>';
+        return `
+          <div class="bg-[#091326] border border-white/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                ${badge}
+                <span class="text-xs font-extrabold text-cyan-300">${escapeHtml(job.date)} • ${formatTime12(job.startTime)}</span>
+                <span class="text-xs font-bold text-slate-300">(${escapeHtml(job.jobType)})</span>
+              </div>
+              <div class="font-extrabold text-white">${escapeHtml(job.customer)}</div>
+              <div class="text-xs text-slate-300">${escapeHtml(job.pickup)} → ${escapeHtml(job.destination)}</div>
             </div>
-            <div class="font-bold text-base text-white">${escapeHtml(job.customer)}</div>
-            <div class="text-xs text-slate-300">${escapeHtml(job.pickup)} → ${escapeHtml(job.destination)}</div>
+            <div class="flex items-center gap-2">
+              <button onclick="editJob('${job.id}')" class="px-3 py-1.5 rounded-xl bg-cyan-400 text-[#091326] font-extrabold text-xs hover:bg-cyan-300">✏️ Edit</button>
+              <button onclick="deleteJob('${job.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/80 text-white font-extrabold text-xs hover:bg-red-500">🗑️</button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="editJob('${job.id}')" class="px-3 py-1.5 rounded-xl bg-cyan-400/20 hover:bg-cyan-400 text-cyan-200 hover:text-[#091326] text-xs font-extrabold transition">✏️ Edit</button>
-            <button onclick="deleteJob('${job.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500 text-red-200 hover:text-white text-xs font-extrabold transition">🗑️ Delete</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    async function enterTVMode() {
-      switchView('dashboard');
+    function resetSampleJobs() {
+      jobs = getDefaultSampleJobs();
+      saveJobs();
+      renderAdminJobsList();
+      showToast('🔄 Sample NPM & Contech Pros jobs loaded');
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          localStorage.setItem(LOGO_IMG_KEY, ev.target.result);
+          renderCompanyLogos();
+          showToast('✅ No Problem Movers logo updated!');
+        } catch (err) {
+          showToast('⚠️ Image too large for browser storage');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultLogo() {
+      localStorage.removeItem(LOGO_IMG_KEY);
+      renderCompanyLogos();
+      showToast('Restored default NPM logo');
+    }
+
+    function handleContechLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          localStorage.setItem(CONTECH_LOGO_IMG_KEY, ev.target.result);
+          renderCompanyLogos();
+          showToast('✅ Contech Pros logo updated!');
+        } catch (err) {
+          showToast('⚠️ Image too large for browser storage');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetContechLogo() {
+      localStorage.removeItem(CONTECH_LOGO_IMG_KEY);
+      renderCompanyLogos();
+      showToast('Restored default Contech Pros logo');
+    }
+
+    function handleChilbertUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          localStorage.setItem(MASCOT_IMG_KEY, ev.target.result);
+          window.renderMascotAppearance();
+          showToast('✅ Custom mascot image saved!');
+        } catch (err) {
+          showToast('⚠️ Image too large for browser storage');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function triggerConfettiCelebration() {
+      const container = document.getElementById('confetti-container');
+      if (!container) return;
+      const colors = ['#00d2ff', '#ef233c', '#fbbf24', '#10b981', '#ffffff'];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece rounded-sm';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+      setMascotState('celebrate');
+      setTimeout(() => setMascotState('walk'), 3500);
+    }
+
+    function enterTVMode() {
       document.body.classList.add('tv-mode-active');
-      try {
-        if (document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
-        }
-      } catch (e) {}
-      try {
-        if ('wakeLock' in navigator) {
-          wakeLockSentinel = await navigator.wakeLock.request('screen');
-        }
-      } catch (e) {}
-      showToast('Fullscreen TV Mode active (Press Esc to exit)');
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+      showToast('🖥️ Fullscreen TV Mode active (Press ESC to exit)');
+    }
+
+    function exitTVMode() {
+      document.body.classList.remove('tv-mode-active', 'hide-cursor');
     }
 
     document.addEventListener('fullscreenchange', () => {
       if (!document.fullscreenElement) {
-        document.body.classList.remove('tv-mode-active', 'hide-cursor');
+        exitTVMode();
       }
     });
 
-    let cursorTimer;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        exitTVMode();
+      }
+    });
+
     document.addEventListener('mousemove', () => {
       if (!document.body.classList.contains('tv-mode-active')) return;
       document.body.classList.remove('hide-cursor');
-      clearTimeout(cursorTimer);
-      cursorTimer = setTimeout(() => document.body.classList.add('hide-cursor'), 2500);
-    });
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY) {
-        loadJobs();
-        renderJobsBoard();
-      }
-      if (e.key === MASCOT_IMG_KEY || e.key === MASCOT_CHOICE_KEY) {
-        window.renderMascotAppearance();
-      }
-      if (e.key === LOGO_IMG_KEY) {
-        renderLogoAppearance();
-      }
+      clearTimeout(cursorIdleTimer);
+      cursorIdleTimer = setTimeout(() => {
+        if (document.body.classList.contains('tv-mode-active')) {
+          document.body.classList.add('hide-cursor');
+        }
+      }, 3000);
     });
 
     function renderAll() {
+      applyLayoutInterface();
       applyBackgroundTheme();
       applyChristmasState();
       updateClockAndDate();
-      renderLogoAppearance();
+      renderCompanyLogos();
       window.renderMascotAppearance();
-      renderJobsBoard();
       resetJobForm();
+      renderJobsBoard();
     }
 
-    window.onload = function() {
+    window.addEventListener('DOMContentLoaded', () => {
       loadJobs();
+      initSnowflakes();
       renderAll();
       setInterval(updateClockAndDate, 1000);
-      setInterval(nextChilbertQuote, 7000);
-    };
+      setInterval(nextChilbertQuote, 12000);
+    });
   </script>
 </body>
 </html>
